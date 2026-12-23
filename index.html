@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>กลุ่มยุทธศาสตร์พัฒนาการเกษตร - สินค้า Q จังหวัดนครพนม</title>
+<title>กลุ่มยุทธศาสตร์พัฒนาการเกษตร - สำนักงานเกษตรและสหกรณ์จังหวัดนครพนม</title>
 <link rel="icon" type="image/png" href="img/moac-emblem.png">
 <link rel="apple-touch-icon" href="img/moac-emblem.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,33 +14,30 @@
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{min-height:100%}
   body{
-    font-family:'Sarabun',system-ui,sans-serif;color:#fff;min-height:100vh;
-    display:flex;flex-direction:column;align-items:center;padding:28px 20px 20px;
-    background:#123d1d url('img/bg-food.jpg') center/cover fixed no-repeat;
-    background-image:image-set(url('img/bg-food.webp') type('image/webp'),url('img/bg-food.jpg') type('image/jpeg'));
-    position:relative;
+    font-family:'Sarabun',system-ui,sans-serif;color:#1f4d2b;min-height:100vh;
+    display:flex;flex-direction:column;align-items:center;padding:32px 20px 20px;
+    background:linear-gradient(160deg,#f3fbef 0%,#dcf3dc 35%,#c3e9cf 70%,#a9dcc2 100%) fixed;
   }
-  body::before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,rgba(10,40,20,.78),rgba(10,40,20,.86));z-index:-1}
   header{text-align:center;margin-bottom:40px;animation:fade .6s ease both}
-  .logo{width:96px;height:96px;filter:drop-shadow(0 4px 14px rgba(0,0,0,.45))}
-  header h1{font-family:'Kanit',sans-serif;font-weight:600;font-size:clamp(1.7rem,4vw,2.2rem);margin-top:14px;text-shadow:0 2px 8px rgba(0,0,0,.4)}
-  header h2{font-weight:400;font-size:1.05rem;color:rgba(255,255,255,.8);margin-top:4px}
+  .logo{width:110px;height:110px;filter:drop-shadow(0 4px 12px rgba(31,77,43,.25))}
+  header h1{font-family:'Kanit',sans-serif;font-weight:600;font-size:clamp(1.6rem,4vw,2.2rem);margin-top:14px;color:#1f5e30}
+  header h2{font-weight:500;font-size:1.05rem;color:#4b7a58;margin-top:4px}
   main{width:100%;max-width:720px}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
   a.card{
     display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;
-    padding:30px 20px;border-radius:18px;text-decoration:none;color:#fff;
-    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);
-    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-    box-shadow:0 8px 24px rgba(0,0,0,.25);
-    transition:transform .2s,background .2s,border-color .2s;animation:fade .6s ease both
+    padding:30px 20px;border-radius:18px;text-decoration:none;color:#1f4d2b;
+    background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(236,249,236,.75));
+    border:1px solid rgba(76,153,96,.25);
+    box-shadow:0 8px 22px rgba(46,107,62,.12);
+    transition:transform .2s,box-shadow .2s,border-color .2s;animation:fade .6s ease both
   }
   a.card:nth-child(2){animation-delay:.1s}
-  a.card:hover,a.card:focus-visible{transform:translateY(-4px);background:rgba(255,255,255,.2);border-color:rgba(255,214,10,.7);outline:none}
-  .card i{font-size:2.6rem;color:#ffd60a;margin-bottom:8px}
-  .card h3{font-family:'Kanit',sans-serif;font-weight:500;font-size:1.25rem}
-  .card span{font-size:.9rem;color:rgba(255,255,255,.75)}
-  footer{margin-top:auto;padding-top:48px;font-size:.85rem;color:rgba(255,255,255,.65);text-align:center}
+  a.card:hover,a.card:focus-visible{transform:translateY(-4px);box-shadow:0 12px 28px rgba(46,107,62,.2);border-color:#5fb27a;outline:none}
+  .card i{font-size:2.6rem;margin-bottom:8px;background:linear-gradient(135deg,#5fb27a,#2e8b57);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .card h3{font-family:'Kanit',sans-serif;font-weight:500;font-size:1.25rem;color:#1f5e30}
+  .card span{font-size:.9rem;color:#5b8566}
+  footer{margin-top:auto;padding-top:48px;font-size:.85rem;color:#5b8566;text-align:center}
   @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 </style>
 </head>
@@ -48,7 +45,7 @@
   <header>
     <img class="logo" src="img/moac-emblem.png" alt="ตรากระทรวงเกษตรและสหกรณ์">
     <h1>กลุ่มยุทธศาสตร์พัฒนาการเกษตร</h1>
-    <h2>สินค้า Q จังหวัดนครพนม</h2>
+    <h2>สำนักงานเกษตรและสหกรณ์จังหวัดนครพนม</h2>
   </header>
   <main>
     <div class="grid">
@@ -64,6 +61,6 @@
       </a>
     </div>
   </main>
-  <footer>© 2026 กลุ่มยุทธศาสตร์พัฒนาการเกษตร</footer>
+  <footer>© 2026 กลุ่มยุทธศาสตร์พัฒนาการเกษตร สำนักงานเกษตรและสหกรณ์จังหวัดนครพนม</footer>
 </body>
 </html>
