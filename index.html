@@ -22,7 +22,7 @@
   .logo{width:110px;height:110px;filter:drop-shadow(0 4px 12px rgba(31,77,43,.25))}
   header h1{font-weight:600;font-size:clamp(1.6rem,4vw,2.2rem);margin-top:14px;color:#1f5e30}
   header h2{font-weight:500;font-size:1.05rem;color:#4b7a58;margin-top:4px}
-  main{width:100%;max-width:1060px}
+  main{width:100%;max-width:760px}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
   a.card{
     display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;
@@ -34,7 +34,8 @@
   }
   a.card:nth-child(2){animation-delay:.1s}
   a.card:nth-child(3){animation-delay:.2s}
-  @media (min-width:576px) and (max-width:851px){a.card:last-child:nth-child(odd){grid-column:1/-1}}
+  a.card:nth-child(4){animation-delay:.3s}
+  @media (min-width:576px){.grid{grid-template-columns:1fr 1fr}a.card:last-child:nth-child(odd){grid-column:1/-1}}
   a.card:hover,a.card:focus-visible{transform:translateY(-4px);box-shadow:0 12px 28px rgba(46,107,62,.2);border-color:#5fb27a;outline:none}
   .card i{font-size:2.6rem;margin-bottom:8px;background:linear-gradient(135deg,#5fb27a,#2e8b57);-webkit-background-clip:text;background-clip:text;color:transparent}
   .card h3{font-weight:500;font-size:1.25rem;color:#1f5e30}
@@ -65,6 +66,11 @@
         <i class="fa-solid fa-magnifying-glass"></i>
         <h3>ค้นหาสินค้า Q</h3>
         <span>Q Product Search</span>
+      </a>
+      <a class="card" href="https://bestinyd.github.io/QCertified/">
+        <i class="fa-solid fa-certificate"></i>
+        <h3>ค้นหาสินค้าที่ผ่านการรับรอง</h3>
+        <span>Certified Product Search</span>
       </a>
     </div>
   </main>
