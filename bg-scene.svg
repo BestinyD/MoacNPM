@@ -1,57 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 500" preserveAspectRatio="xMidYMax slice" role="img" aria-label="สินค้าเกษตรนครพนม">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 560" preserveAspectRatio="xMidYMax slice" role="img" aria-label="สินค้าเกษตรนครพนม">
 <defs>
-  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#eafae6" stop-opacity="0"/>
-    <stop offset="1" stop-color="#cdeecd" stop-opacity="0"/>
-  </linearGradient>
-  <linearGradient id="hillA" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#bfe6b8"/><stop offset="1" stop-color="#a6d79e"/>
-  </linearGradient>
-  <linearGradient id="hillB" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#9fd194"/><stop offset="1" stop-color="#7cbf74"/>
-  </linearGradient>
-  <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#7ec06f"/><stop offset="1" stop-color="#5aa655"/>
-  </linearGradient>
-  <linearGradient id="pine" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#f6c64a"/><stop offset="1" stop-color="#d79a2b"/>
-  </linearGradient>
-  <radialGradient id="jic" cx="0.4" cy="0.35" r="0.8">
-    <stop offset="0" stop-color="#f3ead2"/><stop offset="1" stop-color="#d9c89c"/>
-  </radialGradient>
+  <linearGradient id="hillA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe6b8"/><stop offset="1" stop-color="#a6d79e"/></linearGradient>
+  <linearGradient id="hillB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd194"/><stop offset="1" stop-color="#7cbf74"/></linearGradient>
+  <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7ec06f"/><stop offset="1" stop-color="#5aa655"/></linearGradient>
+  <linearGradient id="pine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c64a"/><stop offset="1" stop-color="#d79a2b"/></linearGradient>
+  <radialGradient id="jic" cx="0.4" cy="0.35" r="0.8"><stop offset="0" stop-color="#f3ead2"/><stop offset="1" stop-color="#d9c89c"/></radialGradient>
 </defs>
 
-<!-- hills -->
-<path d="M0 230 Q 260 150 520 215 T 1080 205 T 1600 220 V500 H0 Z" fill="url(#hillA)" opacity=".85"/>
-<path d="M0 300 Q 320 230 680 290 T 1280 285 T 1600 300 V500 H0 Z" fill="url(#hillB)" opacity=".9"/>
-<rect x="0" y="360" width="1600" height="140" fill="url(#ground)"/>
-<path d="M0 360 Q 400 338 800 360 T 1600 360 V380 H0 Z" fill="#6fb566" opacity=".6"/>
+<!-- hills + ground -->
+<path d="M0 250 Q 200 180 400 240 T 820 235 T 1180 248 V560 H0 Z" fill="url(#hillA)" opacity=".85"/>
+<path d="M0 320 Q 240 258 540 312 T 1020 308 T 1180 320 V560 H0 Z" fill="url(#hillB)" opacity=".9"/>
+<rect x="0" y="392" width="1180" height="168" fill="url(#ground)"/>
+<path d="M0 392 Q 300 372 600 392 T 1180 392 V414 H0 Z" fill="#6fb566" opacity=".55"/>
 
-<!-- ===== RICE (ข้าวออกรวง) left clump ===== -->
-<g stroke="#3f8f3a" stroke-width="4" fill="none" stroke-linecap="round">
-  <path d="M120 372 C 116 320 100 285 86 258"/>
-  <path d="M138 372 C 140 318 150 282 164 252"/>
-  <path d="M156 372 C 160 326 176 296 196 270"/>
-</g>
-<g fill="#e7b63f">
-  <g transform="translate(86 258) rotate(-18)"><ellipse cx="0" cy="-4" rx="4.5" ry="9"/><ellipse cx="-7" cy="6" rx="4" ry="8"/><ellipse cx="7" cy="6" rx="4" ry="8"/><ellipse cx="-4" cy="18" rx="4" ry="8"/><ellipse cx="4" cy="18" rx="4" ry="8"/></g>
-  <g transform="translate(164 252) rotate(10)"><ellipse cx="0" cy="-4" rx="4.5" ry="9"/><ellipse cx="-7" cy="6" rx="4" ry="8"/><ellipse cx="7" cy="6" rx="4" ry="8"/><ellipse cx="-4" cy="18" rx="4" ry="8"/><ellipse cx="4" cy="18" rx="4" ry="8"/></g>
-  <g transform="translate(196 270) rotate(22)"><ellipse cx="0" cy="-4" rx="4.5" ry="9"/><ellipse cx="-7" cy="6" rx="4" ry="8"/><ellipse cx="7" cy="6" rx="4" ry="8"/><ellipse cx="-4" cy="18" rx="4" ry="8"/><ellipse cx="4" cy="18" rx="4" ry="8"/></g>
+<!-- ===== RICE (ข้าวออกรวง) left ===== -->
+<g transform="translate(20 92) scale(1.25)">
+  <g stroke="#3f8f3a" stroke-width="3.4" fill="none" stroke-linecap="round">
+    <path d="M40 240 C 36 188 22 152 10 126"/><path d="M58 240 C 60 186 72 150 88 120"/><path d="M76 240 C 80 194 96 164 118 138"/>
+  </g>
+  <g fill="#e7b63f">
+    <g transform="translate(10 126) rotate(-18)"><ellipse cx="0" cy="-4" rx="4.5" ry="9"/><ellipse cx="-7" cy="6" rx="4" ry="8"/><ellipse cx="7" cy="6" rx="4" ry="8"/><ellipse cx="-4" cy="18" rx="4" ry="8"/><ellipse cx="4" cy="18" rx="4" ry="8"/><ellipse cx="0" cy="30" rx="4" ry="8"/></g>
+    <g transform="translate(88 120) rotate(10)"><ellipse cx="0" cy="-4" rx="4.5" ry="9"/><ellipse cx="-7" cy="6" rx="4" ry="8"/><ellipse cx="7" cy="6" rx="4" ry="8"/><ellipse cx="-4" cy="18" rx="4" ry="8"/><ellipse cx="4" cy="18" rx="4" ry="8"/><ellipse cx="0" cy="30" rx="4" ry="8"/></g>
+    <g transform="translate(118 138) rotate(22)"><ellipse cx="0" cy="-4" rx="4.5" ry="9"/><ellipse cx="-7" cy="6" rx="4" ry="8"/><ellipse cx="7" cy="6" rx="4" ry="8"/><ellipse cx="-4" cy="18" rx="4" ry="8"/><ellipse cx="4" cy="18" rx="4" ry="8"/><ellipse cx="0" cy="30" rx="4" ry="8"/></g>
+  </g>
 </g>
 
 <!-- ===== LYCHEE (ลิ้นจี่) ===== -->
-<g transform="translate(340 300)">
+<g transform="translate(205 300) scale(1.35)">
   <path d="M40 10 q 10 -34 -6 -60" stroke="#4e9a3f" stroke-width="5" fill="none" stroke-linecap="round"/>
   <path d="M30 -40 q 26 -8 44 6 q -24 14 -44 -6 Z" fill="#5faa49"/>
-  <g fill="#d23b3b">
-    <circle cx="18" cy="24" r="22"/><circle cx="54" cy="16" r="22"/><circle cx="34" cy="54" r="22"/>
-  </g>
-  <g fill="#b62f2f">
-    <circle cx="18" cy="24" r="22"/><circle cx="54" cy="16" r="22"/><circle cx="34" cy="54" r="22"/>
-  </g>
-  <g fill="#d84545">
-    <circle cx="18" cy="24" r="21"/><circle cx="54" cy="16" r="21"/><circle cx="34" cy="54" r="21"/>
-  </g>
+  <g fill="#d84545"><circle cx="18" cy="24" r="22"/><circle cx="54" cy="16" r="22"/><circle cx="34" cy="54" r="22"/></g>
   <g fill="#c23636" opacity=".55">
     <circle cx="10" cy="18" r="2.4"/><circle cx="22" cy="14" r="2.4"/><circle cx="16" cy="30" r="2.4"/><circle cx="26" cy="28" r="2.4"/><circle cx="12" cy="36" r="2.4"/>
     <circle cx="46" cy="10" r="2.4"/><circle cx="58" cy="10" r="2.4"/><circle cx="50" cy="22" r="2.4"/><circle cx="62" cy="20" r="2.4"/><circle cx="54" cy="30" r="2.4"/>
@@ -59,27 +37,21 @@
   </g>
 </g>
 
-<!-- ===== COW (โคเนื้อ) center ===== -->
-<g transform="translate(680 230)">
-  <!-- legs -->
-  <g fill="#8a5a33"><rect x="34" y="120" width="16" height="70" rx="6"/><rect x="70" y="124" width="16" height="66" rx="6"/><rect x="150" y="120" width="16" height="70" rx="6"/><rect x="186" y="124" width="16" height="66" rx="6"/></g>
-  <g fill="#4a3018"><rect x="34" y="178" width="16" height="12" rx="3"/><rect x="70" y="178" width="16" height="12" rx="3"/><rect x="150" y="178" width="16" height="12" rx="3"/><rect x="186" y="178" width="16" height="12" rx="3"/></g>
-  <!-- tail -->
+<!-- ===== COW (โคเนื้อ) ===== -->
+<g transform="translate(410 232) scale(1.12)">
+  <g fill="#8a5a33"><rect x="34" y="120" width="16" height="72" rx="6"/><rect x="70" y="124" width="16" height="68" rx="6"/><rect x="150" y="120" width="16" height="72" rx="6"/><rect x="186" y="124" width="16" height="68" rx="6"/></g>
+  <g fill="#4a3018"><rect x="34" y="180" width="16" height="12" rx="3"/><rect x="70" y="180" width="16" height="12" rx="3"/><rect x="150" y="180" width="16" height="12" rx="3"/><rect x="186" y="180" width="16" height="12" rx="3"/></g>
   <path d="M208 60 q 34 30 18 96" stroke="#8a5a33" stroke-width="7" fill="none" stroke-linecap="round"/>
   <path d="M226 150 q 4 14 -4 24" stroke="#4a3018" stroke-width="9" fill="none" stroke-linecap="round"/>
-  <!-- body -->
   <ellipse cx="120" cy="78" rx="110" ry="60" fill="#9a6639"/>
   <ellipse cx="120" cy="70" rx="108" ry="56" fill="#a9733f"/>
-  <!-- patches -->
   <path d="M70 40 q 30 -14 54 4 q -6 34 -40 36 q -28 -16 -14 -40 Z" fill="#c79968" opacity=".7"/>
   <ellipse cx="170" cy="92" rx="30" ry="22" fill="#c79968" opacity=".6"/>
-  <!-- neck + head -->
   <path d="M20 66 q -40 -2 -64 36 q -4 34 34 40 q 36 -6 44 -42 Z" fill="#a9733f"/>
   <ellipse cx="-42" cy="112" rx="34" ry="30" fill="#b57f49"/>
   <ellipse cx="-58" cy="128" rx="22" ry="17" fill="#8a5a33"/>
   <circle cx="-66" cy="126" r="3.4" fill="#3a2410"/><circle cx="-50" cy="130" r="3.4" fill="#3a2410"/>
   <circle cx="-34" cy="100" r="4" fill="#2e1d0d"/>
-  <!-- ears + horns -->
   <path d="M-62 88 q -22 -6 -26 10 q 16 8 28 -2 Z" fill="#9a6639"/>
   <path d="M-20 90 q 20 -8 30 4 q -14 12 -30 2 Z" fill="#9a6639"/>
   <path d="M-48 86 q -6 -20 6 -30 q 10 10 6 28 Z" fill="#e7dcc4"/>
@@ -87,23 +59,17 @@
 </g>
 
 <!-- ===== PINEAPPLE (สับปะรด) ===== -->
-<g transform="translate(1010 280)">
+<g transform="translate(728 286) scale(1.3)">
   <g fill="#4e9a3f" stroke="#3c8030" stroke-width="2">
-    <path d="M40 10 q -8 -46 -2 -70 q 14 22 10 70 Z"/>
-    <path d="M40 10 q -26 -40 -32 -60 q 28 14 44 56 Z"/>
-    <path d="M44 10 q 24 -40 44 -56 q -8 30 -36 60 Z"/>
-    <path d="M42 8 q 2 -34 20 -52 q 2 26 -12 54 Z"/>
-    <path d="M42 8 q -2 -34 -20 -52 q -4 26 10 54 Z"/>
+    <path d="M40 10 q -8 -46 -2 -70 q 14 22 10 70 Z"/><path d="M40 10 q -26 -40 -32 -60 q 28 14 44 56 Z"/><path d="M44 10 q 24 -40 44 -56 q -8 30 -36 60 Z"/><path d="M42 8 q 2 -34 20 -52 q 2 26 -12 54 Z"/><path d="M42 8 q -2 -34 -20 -52 q -4 26 10 54 Z"/>
   </g>
   <ellipse cx="42" cy="92" rx="48" ry="62" fill="url(#pine)"/>
-  <g stroke="#b9842a" stroke-width="2.2" opacity=".85">
-    <path d="M6 60 L78 120 M6 92 L78 150 M14 40 L78 92 M6 124 L62 158 M78 60 L6 120 M78 92 L6 150 M70 40 L6 92 M78 124 L22 158"/>
-  </g>
+  <g stroke="#b9842a" stroke-width="2.2" opacity=".85"><path d="M6 60 L78 120 M6 92 L78 150 M14 40 L78 92 M6 124 L62 158 M78 60 L6 120 M78 92 L6 150 M70 40 L6 92 M78 124 L22 158"/></g>
   <g fill="#9a6a1e" opacity=".5"><circle cx="30" cy="70" r="2.4"/><circle cx="54" cy="70" r="2.4"/><circle cx="42" cy="90" r="2.4"/><circle cx="24" cy="100" r="2.4"/><circle cx="60" cy="100" r="2.4"/><circle cx="42" cy="118" r="2.4"/></g>
 </g>
 
 <!-- ===== JICAMA (มันแกว) ===== -->
-<g transform="translate(1250 348)">
+<g transform="translate(905 352) scale(1.35)">
   <path d="M26 -2 q 2 -16 -4 -24 q 12 4 14 22 Z" fill="#6aa843"/>
   <path d="M34 -2 q 10 -12 24 -12 q -6 14 -22 16 Z" fill="#6aa843"/>
   <path d="M30 2 C -14 0 -22 46 24 58 C 78 64 86 14 54 2 C 46 -2 38 -1 30 2 Z" fill="url(#jic)"/>
@@ -111,15 +77,15 @@
   <path d="M28 54 q 12 10 26 2" stroke="#b49c6a" stroke-width="2" fill="none" opacity=".7"/>
 </g>
 
-<!-- ===== RICE right clump ===== -->
-<g stroke="#3f8f3a" stroke-width="4" fill="none" stroke-linecap="round">
-  <path d="M1410 372 C 1408 322 1398 288 1388 260"/>
-  <path d="M1430 372 C 1434 320 1448 286 1466 258"/>
-  <path d="M1448 372 C 1452 330 1466 300 1486 276"/>
-</g>
-<g fill="#e7b63f">
-  <g transform="translate(1388 260) rotate(-14)"><ellipse cx="0" cy="-4" rx="4.5" ry="9"/><ellipse cx="-7" cy="6" rx="4" ry="8"/><ellipse cx="7" cy="6" rx="4" ry="8"/><ellipse cx="-4" cy="18" rx="4" ry="8"/><ellipse cx="4" cy="18" rx="4" ry="8"/></g>
-  <g transform="translate(1466 258) rotate(14)"><ellipse cx="0" cy="-4" rx="4.5" ry="9"/><ellipse cx="-7" cy="6" rx="4" ry="8"/><ellipse cx="7" cy="6" rx="4" ry="8"/><ellipse cx="-4" cy="18" rx="4" ry="8"/><ellipse cx="4" cy="18" rx="4" ry="8"/></g>
-  <g transform="translate(1486 276) rotate(24)"><ellipse cx="0" cy="-4" rx="4.5" ry="9"/><ellipse cx="-7" cy="6" rx="4" ry="8"/><ellipse cx="7" cy="6" rx="4" ry="8"/><ellipse cx="-4" cy="18" rx="4" ry="8"/><ellipse cx="4" cy="18" rx="4" ry="8"/></g>
+<!-- ===== RICE right ===== -->
+<g transform="translate(1012 92) scale(1.25)">
+  <g stroke="#3f8f3a" stroke-width="3.4" fill="none" stroke-linecap="round">
+    <path d="M30 240 C 26 190 16 156 6 128"/><path d="M50 240 C 54 186 68 152 86 122"/><path d="M68 240 C 72 196 86 166 106 142"/>
+  </g>
+  <g fill="#e7b63f">
+    <g transform="translate(6 128) rotate(-14)"><ellipse cx="0" cy="-4" rx="4.5" ry="9"/><ellipse cx="-7" cy="6" rx="4" ry="8"/><ellipse cx="7" cy="6" rx="4" ry="8"/><ellipse cx="-4" cy="18" rx="4" ry="8"/><ellipse cx="4" cy="18" rx="4" ry="8"/><ellipse cx="0" cy="30" rx="4" ry="8"/></g>
+    <g transform="translate(86 122) rotate(12)"><ellipse cx="0" cy="-4" rx="4.5" ry="9"/><ellipse cx="-7" cy="6" rx="4" ry="8"/><ellipse cx="7" cy="6" rx="4" ry="8"/><ellipse cx="-4" cy="18" rx="4" ry="8"/><ellipse cx="4" cy="18" rx="4" ry="8"/><ellipse cx="0" cy="30" rx="4" ry="8"/></g>
+    <g transform="translate(106 142) rotate(22)"><ellipse cx="0" cy="-4" rx="4.5" ry="9"/><ellipse cx="-7" cy="6" rx="4" ry="8"/><ellipse cx="7" cy="6" rx="4" ry="8"/><ellipse cx="-4" cy="18" rx="4" ry="8"/><ellipse cx="4" cy="18" rx="4" ry="8"/><ellipse cx="0" cy="30" rx="4" ry="8"/></g>
+  </g>
 </g>
 </svg>
