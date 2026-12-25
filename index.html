@@ -18,8 +18,7 @@
     display:flex;flex-direction:column;align-items:center;padding:32px 20px 20px;
     background:linear-gradient(160deg,#f3fbef 0%,#e4f5de 45%,#cdeccb 100%) fixed;
   }
-  .scene{position:fixed;left:0;right:0;bottom:0;width:100%;height:min(42vh,420px);z-index:-1;pointer-events:none;object-fit:cover;object-position:bottom}
-  @media (max-width:760px){.scene{height:auto;object-fit:fill}}
+  .scene{position:fixed;left:0;right:0;bottom:0;width:100%;height:auto;max-height:100vh;z-index:-1;pointer-events:none;object-fit:cover;object-position:bottom}
   main{position:relative;z-index:1}
   header{text-align:center;margin-bottom:40px;animation:fade .6s ease both}
   header h1{font-weight:600;font-size:clamp(1.6rem,4vw,2.2rem);margin-top:14px;color:#1f5e30}
