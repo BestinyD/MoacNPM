@@ -14,34 +14,38 @@
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{min-height:100%}
   body{
-    font-family:'Sarabun',system-ui,sans-serif;color:#1f4d2b;min-height:100vh;
+    font-family:'Sarabun',system-ui,sans-serif;color:#1b3f73;min-height:100vh;
     display:flex;flex-direction:column;align-items:center;padding:32px 20px 20px;
-    background:linear-gradient(160deg,#f3fbef 0%,#e4f5de 45%,#cdeccb 100%) fixed;
+    background:#F6F3EC;
   }
-  .scene{position:fixed;left:0;right:0;bottom:0;width:100%;height:auto;max-height:100vh;z-index:-1;pointer-events:none;object-fit:cover;object-position:bottom}
+  /* พื้นหลังเดียวกับ QRestaurant */
+  body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:linear-gradient(180deg,rgba(255,255,255,.45) 0%,rgba(255,255,255,.08) 40%,rgba(255,255,255,.18) 100%),
+    url(bg-nakhonphanom.webp) center 70%/cover no-repeat}
   main{position:relative;z-index:1}
   header{text-align:center;margin-bottom:40px;animation:fade .6s ease both}
-  header h1{font-weight:600;font-size:clamp(1.6rem,4vw,2.2rem);margin-top:14px;color:#1f5e30}
-  header h2{font-weight:500;font-size:1.05rem;color:#4b7a58;margin-top:4px}
-  main{width:100%;max-width:760px}
+  header h1{font-weight:600;font-size:clamp(1.6rem,4vw,2.2rem);margin-top:14px;color:#1b4a8a}
+  header h2{font-weight:500;font-size:1.05rem;color:#7a4f10;margin-top:4px}
+  @media (max-width:575px){header h1{font-size:min(1.6rem,6vw);white-space:nowrap}}
+  main{width:100%;max-width:760px;margin-bottom:40px}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
   a.card{
     display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;
-    padding:30px 20px;border-radius:18px;text-decoration:none;color:#1f4d2b;
-    background:linear-gradient(180deg,rgba(255,255,255,.94),rgba(240,250,240,.9));
-    border:1px solid rgba(76,153,96,.25);
-    box-shadow:0 8px 22px rgba(46,107,62,.12);
+    padding:30px 20px;border-radius:18px;text-decoration:none;color:#1b3f73;
+    background:linear-gradient(180deg,rgba(255,255,255,.94),rgba(255,249,235,.9));
+    border:1px solid rgba(201,154,60,.4);
+    box-shadow:0 8px 22px rgba(27,63,115,.12);
     transition:transform .2s,box-shadow .2s,border-color .2s;animation:fade .6s ease both
   }
   a.card:nth-child(2){animation-delay:.1s}
   a.card:nth-child(3){animation-delay:.2s}
   a.card:nth-child(4){animation-delay:.3s}
   @media (min-width:576px){.grid{grid-template-columns:1fr 1fr}a.card:last-child:nth-child(odd){grid-column:1/-1}}
-  a.card:hover,a.card:focus-visible{transform:translateY(-4px);box-shadow:0 12px 28px rgba(46,107,62,.2);border-color:#5fb27a;outline:none}
-  .card i{font-size:2.6rem;margin-bottom:8px;background:linear-gradient(135deg,#5fb27a,#2e8b57);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .card h3{font-weight:500;font-size:1.25rem;color:#1f5e30}
-  .card span{font-size:.9rem;color:#5b8566}
-  footer{margin-top:auto;padding-top:48px;font-size:.85rem;color:#5b8566;text-align:center}
+  a.card:hover,a.card:focus-visible{transform:translateY(-4px);box-shadow:0 12px 28px rgba(27,63,115,.2);border-color:#c99a3c;outline:none}
+  .card i{font-size:2.6rem;margin-bottom:8px;background:linear-gradient(135deg,#d9a63a,#a86f14);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .card h3{font-weight:500;font-size:1.25rem;color:#1b4a8a}
+  .card span{font-size:.9rem;color:#7a4f10}
+  footer{margin-top:auto;font-size:.85rem;color:#1b3f73;text-align:center;max-width:100%;padding:6px 16px;border-radius:14px;background:rgba(255,255,255,.82)}
   @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 </style>
 </head>
@@ -75,6 +79,5 @@
     </div>
   </main>
   <footer>© 2026 กลุ่มยุทธศาสตร์พัฒนาการเกษตร สำนักงานเกษตรและสหกรณ์จังหวัดนครพนม</footer>
-  <img class="scene" src="bg-scene.svg" alt="สินค้าเกษตรนครพนม ลิ้นจี่ สับปะรด มันแกว ข้าวออกรวง โคเนื้อ">
 </body>
 </html>
