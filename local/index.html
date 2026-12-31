@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>โครงการ 1 ท้องถิ่น 1 สินค้าเกษตรมูลค่าสูง - จังหวัดนครพนม</title>
+<link rel="icon" type="image/png" sizes="48x48" href="../icon-reuafai-48.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../icon-reuafai.svg">
+<link rel="apple-touch-icon" href="../icon-reuafai-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Sarabun',system-ui,sans-serif;color:#1b3f73;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:32px 20px 20px;background:#F6F3EC;line-height:1.6}
+  body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:linear-gradient(180deg,rgba(255,255,255,.45) 0%,rgba(255,255,255,.08) 40%,rgba(255,255,255,.18) 100%),
+    url(../bg-nakhonphanom.webp) center 70%/cover no-repeat}
+  .wrap{width:100%;max-width:960px}
+  .back{display:inline-block;color:#1b3f73;text-decoration:none;font-size:.95rem;padding:8px 16px;border-radius:14px;background:rgba(255,255,255,.88);border:1px solid rgba(201,154,60,.4);margin-bottom:16px}
+  .back:hover,.back:focus-visible{border-color:#c99a3c;background:#fff}
+  .bar{display:flex;justify-content:space-between;gap:12px}
+  .back[hidden]{display:none}
+  button.back{font-family:inherit;line-height:inherit;cursor:pointer}
+  .edit{float:right;font:inherit;font-size:.95rem;color:#fff;background:#1b4a8a;border:0;border-radius:14px;padding:8px 18px;min-height:44px;margin-left:12px;cursor:pointer}
+  .edit:hover{background:#143a6d}
+  dialog{width:min(680px,calc(100% - 24px));max-height:calc(100dvh - 24px);margin:auto;padding:24px;border:1px solid rgba(201,154,60,.5);border-radius:18px;color:#1b3f73;overflow:auto}
+  dialog::backdrop{background:rgba(20,40,75,.5)}
+  dialog h2{margin-bottom:12px}
+  dialog label{display:block;font-size:.9rem;color:#7a4f10;margin-bottom:12px}
+  dialog input,dialog textarea{display:block;width:100%;font:inherit;font-size:1rem;color:#1b3f73;padding:8px 12px;margin-top:2px;border:1px solid #c9b98f;border-radius:10px;background:#fff}
+  dialog textarea{resize:vertical;min-height:4.6em}
+  fieldset{border:1px solid #e9dfc8;border-radius:14px;padding:12px 14px 0;margin-bottom:14px;min-width:0}
+  legend{font-weight:600;color:#1b4a8a;padding:0 6px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+  .err{color:#a3261b;font-weight:500}
+  .err:not(:empty){margin-bottom:12px}
+  .acts{display:flex;justify-content:flex-end;gap:10px;position:sticky;bottom:-24px;background:#fff;padding:12px 0 24px;margin-bottom:-24px}
+  .acts button{font:inherit;padding:8px 20px;min-height:44px;border-radius:14px;border:1px solid #c9b98f;background:#fff;color:#1b3f73;cursor:pointer}
+  .acts [type=submit]{background:#1b4a8a;border-color:#1b4a8a;color:#fff}
+  .acts button:disabled{opacity:.6;cursor:default}
+  header{text-align:center;margin-bottom:24px}
+  h1{font-weight:600;font-size:clamp(1.4rem,4vw,2rem);line-height:1.35;color:#1b4a8a;text-wrap:balance}
+  header p{font-weight:500;color:#7a4f10;margin-top:4px}
+  .panel,.group{background:rgba(255,255,255,.96);border:1px solid rgba(201,154,60,.4);border-radius:18px;box-shadow:0 8px 22px rgba(27,63,115,.12)}
+  .panel{padding:18px 22px;margin-bottom:16px}
+  .panel h2{margin-bottom:6px}
+  .names{columns:2;column-gap:32px;padding-left:1.4em}
+  .names li{break-inside:avoid;padding:4px 0}
+  .names li::marker{color:#7a4f10}
+  .names a{color:#1b3f73;text-decoration:underline;text-decoration-color:#c99a3c;text-underline-offset:4px}
+  .names a:hover{color:#a86f14}
+  .note{font-size:.88rem;color:#4d607c;margin-top:10px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+  .chips button{font:inherit;font-size:.95rem;color:#1b3f73;padding:8px 16px;min-height:44px;border-radius:14px;background:rgba(255,255,255,.94);border:1px solid rgba(201,154,60,.5);cursor:pointer}
+  .chips button:hover{border-color:#a86f14}
+  .chips button[aria-pressed=true]{background:#1b4a8a;border-color:#1b4a8a;color:#fff}
+  :focus-visible{outline:3px solid #c99a3c;outline-offset:2px}
+  .group{padding:24px;margin-bottom:16px;scroll-margin-top:16px}
+  .group[hidden]{display:none}
+  h2{font-weight:600;font-size:1.3rem;line-height:1.4;color:#1b4a8a}
+  .type{color:#7a4f10;font-weight:500;margin-bottom:16px}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:20px 32px}
+  .cols>*{min-width:0}
+  dl.info dt{font-size:.88rem;color:#7a4f10}
+  dl.info dd{margin-bottom:10px}
+  h3{font-weight:600;font-size:1rem;color:#1b4a8a;margin-bottom:6px}
+  table{width:100%;border-collapse:collapse;font-size:.95rem;font-variant-numeric:tabular-nums}
+  th{font-weight:500;font-size:.88rem;color:#7a4f10;text-align:right;padding:4px 0 6px 10px;vertical-align:bottom}
+  td{padding:8px 0 8px 10px;text-align:right;vertical-align:top;border-top:1px solid #e9dfc8}
+  th:first-child,td:first-child{text-align:left;padding-left:0}
+  tfoot td{font-weight:600;border-top:2px solid #c99a3c}
+  td small{display:block;font-size:.82rem;color:#4d607c}
+  .pain{margin-top:20px;padding-top:16px;border-top:1px solid #e9dfc8}
+  .pain dl{display:grid;grid-template-columns:9.5rem 1fr;gap:6px 16px}
+  .pain dt{font-weight:500;color:#7a4f10}
+  footer{margin-top:auto;font-size:.85rem;text-align:center;padding:6px 16px;border-radius:14px;background:rgba(255,255,255,.82)}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  @media (max-width:700px){
+    .cols{grid-template-columns:1fr}
+    .names{columns:1}
+    .two{grid-template-columns:1fr}
+    .group{padding:20px 16px}
+    .pain dl{grid-template-columns:1fr;gap:0}
+    .pain dd{margin-bottom:10px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <a class="back" href="../">← หน้าแรก</a>
+    <button type="button" class="back" id="editBtn" hidden>แก้ไขข้อมูล</button>
+  </div>
+  <header>
+    <h1>โครงการ 1 ท้องถิ่น 1&nbsp;สินค้าเกษตรมูลค่าสูง</h1>
+    <p>สรุปข้อมูลรายกลุ่ม จังหวัดนครพนม</p>
+  </header>
+  <main>
+    <section class="panel">
+      <h2 id="count"></h2>
+      <ol class="names" id="names"></ol>
+      <p class="note">ผลผลิต ต้นทุน และรายได้ปี 2569 เป็นตัวเลขคาดการณ์จากแผนพัฒนารายสินค้าของแต่ละกลุ่ม รายได้เป็นยอดขายรวมก่อนหักต้นทุน</p>
+    </section>
+    <div class="chips" id="chips" role="group" aria-label="กรองตามประเภทกลุ่ม"></div>
+    <div id="list"></div>
+  </main>
+</div>
+<dialog id="dlg" aria-labelledby="dlgTitle"></dialog>
+<footer>© 2026 กลุ่มยุทธศาสตร์พัฒนาการเกษตร สำนักงานเกษตรและสหกรณ์จังหวัดนครพนม</footer>
+<script>
+// ที่มา: เล่มแผนพัฒนารายสินค้าเกษตรมูลค่าสูง (ข้อมูลพื้นฐาน, คาดการณ์ปี 2569, Pain Point)
+// sales: [รายการ, ผลผลิต, ต้นทุน, รายได้ปี 2569 (บาท), หมายเหตุ]   pain: ต้นทุน, ผลผลิต, รายได้, บริหารจัดการ, การตลาด
+const PAIN = ['การลดต้นทุน','การเพิ่มผลผลิต','การเพิ่มรายได้','การบริหารจัดการ','การตลาด'];
+// URL เว็บแอป Apps Script (ลงท้าย /exec) ดูวิธีติดตั้งใน apps-script/Code.gs ถ้าเว้นว่างจะไม่แสดงปุ่มแก้ไข ห้ามใส่รหัสผ่านในไฟล์นี้
+const API_URL = '';
+// ข้อมูลตั้งต้น แสดงทันทีก่อนโหลดข้อมูลล่าสุดจากชีต
+let GROUPS = [
+ {name:'กลุ่มผู้เลี้ยงโคเนื้อดอนพะธาย', type:'กลุ่มเกษตรกร', head:'นายธนูศร ปัญญาสาร', members:42,
+  addr:'16 หมู่ 2 บ้านดอนพะธาย ตำบลบ้านเสียว อำเภอนาหว้า จังหวัดนครพนม',
+  output:'โคเนื้อ', products:'ปุ๋ย, ผ้าย้อมมูลมงคล',
+  sales:[['โคเนื้อ','20 ตัว','17,000 บาท/ตัว',500000],['ผ้าย้อมมูลมงคล','60 ตัว','400 บาท/ตัว',90000]],
+  pain:['ต้นทุนค่าอาหารสัตว์สูงและมีความเสี่ยงจากการขาดแคลนแร่ธาตุ/พืชอาหารสัตว์ตามฤดูกาล',
+   'โคเนื้อยังไม่ได้ขนาดและคุณภาพตามมาตรฐานของตลาด เนื่องจากปัญหาด้านสายพันธุ์ ใช้แม่พันธุ์ตัวเดิม',
+   'ความผันผวนของราคาโคเนื้อในตลาด และสินค้าสิ่งทอยังขาดการสร้างมูลค่าเพิ่ม',
+   'ขาดแรงงานการแปรรูปและการสืบทอดกิจการของกลุ่ม','ช่องทางการตลาดคับแคบ เน้นการตั้งรับ']},
+ {name:'กลุ่มผู้เลี้ยงโคเนื้อตำบลบ้านเสียว', type:'กลุ่มเกษตรกร', head:'นายประโมท เดชโฮม', members:109,
+  addr:'70 หมู่ที่ 9 บ้านโคกสะอาด ตำบลบ้านเสียว อำเภอนาหว้า จังหวัดนครพนม',
+  output:'โคเนื้อ', products:'เนื้อแดดเดียว, น้ำพริกเนื้อเค็ม',
+  sales:[['โคเนื้อ','28 ตัว','17,000 บาท/ตัว',700000],['เนื้อแดดเดียว','150 กก.','280 บาท/กก.',60000]],
+  pain:['ราคาโคขุนและแม่พันธุ์มีแนวโน้มลดลงตามกลไกตลาดที่ผันผวน','ฤดูฝนเป็นอุปสรรคสำคัญในการผลิตเนื้อแดดเดียว',
+   'สินค้าแปรรูปยังอยู่ระหว่างการขอรับการรับรองมาตรฐาน อย.',
+   'ฟาร์มที่ผ่านมาตรฐาน GFM มีเพียง 1 ราย ยังไม่สอดคล้องกับขนาดของกลุ่มและชื่อเสียงระดับประเทศที่ได้รับ และช่องทางการขายชุมชนขาดความต่อเนื่อง',
+   'พึ่งพาระบบพ่อค้าคนกลางในการขายโคมีชีวิต และขาดการทำตลาดเชิงรุกสำหรับสินค้าแปรรูป']},
+ {name:'กลุ่มผู้เลี้ยงโคเนื้อบ้านคำแม่นาง-สามแยก', type:'กลุ่มเกษตรกร', head:'นายทวี สีชมภู', members:70,
+  addr:'206 หมู่ที่ 4 บ้านสามแยก ตำบลหนองซน อำเภอนาทม จังหวัดนครพนม',
+  output:'โคเนื้อ', products:'ปุ๋ยอินทรีย์',
+  sales:[['โคเนื้อ','21 ตัว','17,000 บาท/ตัว',525000],['ปุ๋ยอินทรีย์','600 กระสอบ','4 บาท/กก.',150000]],
+  pain:['ขาดเครื่องมือและวัสดุพื้นฐานในกระบวนการหมักและบรรจุภัณฑ์ปุ๋ยอินทรีย์',
+   'เครื่องอัดเม็ดขี้วัวชำรุดเสียหายตามอายุการใช้งาน ส่งผลต่อการผลิตปุ๋ยขี้วัว',
+   'สมาชิกในกลุ่มยังไม่เปิดใจยอมรับการเลี้ยงโคพันธุ์วากิว (วัวตัวสีดำ)',
+   'ขาดโครงสร้างพื้นฐาน (ถังหมัก, เครื่องอัดเม็ดขี้วัว) ที่พร้อมใช้งานในการขับเคลื่อนธุรกิจกลุ่ม',
+   'พึ่งพาพ่อค้าคนกลาง และไม่มีหน้าร้านจำหน่ายเนื้อโคที่เป็นแบรนด์ของตัวเอง']},
+ {name:'กลุ่มผู้เลี้ยงโคเนื้อตำบลหนองฮี', type:'กลุ่มเกษตรกร', head:'นายวินัย ปุนณกรณ์', members:43,
+  addr:'17 หมู่ 12 ตำบลหนองฮี อำเภอปลาปาก จังหวัดนครพนม',
+  output:'ลูกโคสำหรับขุน', products:'อาหาร TMR',
+  sales:[['ลูกโคสำหรับขุน','135 ตัว','7,000 บาท/ตัว',1350000],['อาหาร TMR','30,000 กก.','6.5 บาท/กก.',270000]],
+  pain:['ต้นทุนวัตถุดิบอาหาร TMR ผันผวนและขาดเสถียรภาพตามฤดูกาล','ความสามารถในการผลิตและจัดส่งวัตถุดิบอาหารสัตว์ขาดความต่อเนื่อง',
+   'ขาดการสร้างมูลค่าเพิ่มและตราสินค้าให้กับผลิตภัณฑ์ของกลุ่ม',
+   'มีฟาร์มที่ผ่านมาตรฐาน GFM (ระบบป้องกันโรคในฟาร์ม) สำเร็จเพียง 1 ราย ทำให้ยากต่อการจัดการความปลอดภัยทางชีวภาพ',
+   'ยังใช้การตลาดแบบเดิมและขาดตลาดอาหาร TMR เชิงรุก']},
+ {name:'วิสาหกิจชุมชนกบนานครพนม', type:'วิสาหกิจชุมชน', head:'นายสันติ สุนีย์', members:30,
+  addr:'หมู่ที่ 8 บ้านดอนแดง ตำบลธาตุพนมเหนือ อำเภอธาตุพนม จังหวัดนครพนม',
+  output:'ลูกอ๊อดกบนา (ลูกฮวก)', products:'ลูกอ๊อดบีบสด/แช่แข็ง, หมกฮวก, ไส้อั่วกบ, น้ำพริกกบนา, ไส้กรอกอีสานกบ, กบย่างรมควัน',
+  sales:[['ผลผลิตสด','30,000 กก.','43.60 บาท/กก.',4029900],['ผลผลิตแปรรูป','800 กก.','150 บาท/กก.',176000]],
+  pain:['ขาดสภาพคล่องในการรับซื้อผลผลิตลูกฮวกสดจากสมาชิก ในช่วงที่ผลผลิตออกสู่ตลาดพร้อมกันเป็นจำนวนมาก',
+   'ตู้แช่แข็งมีความจุเพียง 300 กิโลกรัม ไม่เพียงพอต่อการกักเก็บลูกฮวกสดที่จับได้ในปริมาณมากในแต่ละรอบ',
+   'ขาดโรงเรือนมาตรฐาน GMP และมาตรฐาน อย. สำหรับสินค้าแปรรูป','ขาดโครงสร้างระบบจัดแบ่งงานและการวางแผนภายในกลุ่ม',
+   'ขาดเอกลักษณ์แบรนด์ และการบอกเล่าคุณค่าสารอาหารโปรตีนทางเลือก (Alternative Protein) ของลูกฮวก']},
+ {name:'แปลงใหญ่มันแกวหวานเมืองธาตุ', type:'แปลงใหญ่', head:'นางบังอร ภิญโญพันธุ์', members:55,
+  addr:'หมู่ที่ 18 บ้านน้ำก่ำใหม่พัฒนา ตำบลน้ำก่ำ อำเภอธาตุพนม จังหวัดนครพนม',
+  output:'มันแกวหัวสด', products:'มันแกวหนึบ',
+  sales:[['มันแกวหัวสด','3,550 กก./ไร่','9,775 บาท',2662500,'พื้นที่ 75 ไร่ เอกสารไม่ระบุหน่วยของต้นทุน'],['ผลผลิตแปรรูป','300 กก.','90 บาท',39000,'เอกสารไม่ระบุหน่วยของต้นทุน']],
+  pain:['ต้นทุนในระบบการจัดการแปลงยังมีอัตราที่สูง',
+   'อายุการเก็บรักษาผลผลิตสดสั้นมาก ทำให้การระบายผลผลิตจำกัดอยู่เฉพาะการตั้งร้านริมทางและพื้นที่ใกล้เคียง',
+   'ขาดกระบวนการทดลอง วิจัย และสูตรการผลิตที่ได้มาตรฐานระดับอุตสาหกรรม ที่จะเพิ่มมูลค่าจากมันแกวราคาถูกให้เป็นสินค้าพรีเมียม',
+   'ขาดการวางแผนการปลูกและการทำงานร่วมกันภายในกลุ่ม ผลผลิตจึงล้นตลาดในบางช่วงและขาดแคลนในบางช่วง',
+   'พึ่งพาตลาดในช่วงเทศกาลเฉพาะกิจ และช่องทางการตลาดแบบตั้งรับ']},
+ {name:'วิสาหกิจชุมชนกลุ่มแปรรูปผลิตภัณฑ์การเกษตรในเขตปฏิรูปที่ดิน', type:'วิสาหกิจชุมชน', head:'นางจูมทอง จรุณราช', members:58,
+  addr:'60 หมู่ที่ 10 ตำบลบ้านแก้ง อำเภอนาแก จังหวัดนครพนม',
+  output:'ข้าวขาวดอกมะลิ 105, ข้าวไรซ์เบอร์รี่', products:'คุกกี้จากแป้งข้าวไรซ์เบอร์รี่',
+  sales:[['ผลผลิตสด','16,000 กก.','13.7 บาท/กก.',240000],['ผลผลิตแปรรูป','10,900 หน่วย','270,000 บาท',545000,'ต้นทุนตามที่เอกสารระบุ ไม่ใช่ต่อหน่วย']],
+  pain:['ขาดแคลนเครื่องคัดแยกเมล็ดข้าวและเครื่องสีข้าวกล้อง เมื่อต้องการแปรรูปข้าวต้องไปจ้างสถานที่ภายนอก',
+   'มีแหล่งน้ำธรรมชาติอย่างเดียวคือน้ำฝน ทำให้ไม่สามารถควบคุมปริมาณและช่วงเวลาการทำนาให้คุ้มค่าตลอดปี',
+   'ผลิตภัณฑ์บางชนิด เช่น คุกกี้แป้งข้าวไรซ์เบอร์รี่ หรือข้าวผงบด ยังไม่ได้มาตรฐาน อย. ทำให้เสียโอกาสเพิ่มราคาขายส่งในตลาดโมเดิร์นเทรด',
+   'ขาดแคลนแรงงานในช่วงการแปรรูป เนื่องจากการรับจ้างอย่างอื่นได้ค่าแรงดีกว่า','ช่องทางการตลาดหลักยังค่อนข้างจำกัดอยู่ในพื้นที่']},
+ {name:'วิสาหกิจชุมชนข้าวทิพมนต์บ้านต้องโพนสว่าง', type:'วิสาหกิจชุมชน', head:'นางสมปอง มุลตองคะ', members:61,
+  addr:'41 หมู่ที่ 4 ตำบลฝั่งแดง อำเภอธาตุพนม จังหวัดนครพนม',
+  output:'ข้าวขาวดอกมะลิ 105, ข้าวไรซ์เบอร์รี่', products:'ผงจมูกข้าวไรซ์เบอร์รี่',
+  sales:[['ผลผลิตสด','18,000 กก.','15 บาท',324000,'เอกสารไม่ระบุหน่วยของต้นทุน'],['ผงจมูกข้าวไรซ์เบอร์รี่','17,100 กก.','610,575 บาท',940500,'ต้นทุนตามที่เอกสารระบุ ไม่ใช่ต่อ กก.']],
+  pain:['ต้นทุนค่าจัดส่งสูง เพราะข้าวและผลิตภัณฑ์แปรรูปมีน้ำหนักมาก กระทบต่อการแข่งขันและการทำกำไรจากการขายออนไลน์',
+   'กำลังการผลิตไม่เพียงพอที่จะเข้าสู่ช่องทาง Modern Trade แม้กลุ่มจะผลิตข้าวซึ่งเป็นวัตถุดิบได้เอง',
+   'เคยได้มาตรฐานอินทรีย์และ GMP แต่ขาดการต่ออายุ ทำให้สูญเสียจุดขายด้านมาตรฐานที่ใช้เพิ่มมูลค่าสินค้า',
+   'ขาดแคลนเงินทุนหมุนเวียนภายในกลุ่มสำหรับต่ออายุมาตรฐาน ผลิตสินค้าเพื่อสต็อก หรือขยายกำลังการผลิต',
+   'ตราสินค้ายังไม่เป็นที่รู้จักแพร่หลาย การขายออนไลน์เน้นตั้งรับตามออร์เดอร์ และฉลากยังไม่สมบูรณ์ เช่น ไม่ระบุวันหมดอายุที่ชัดเจน']}
+];
+const baht = n => n.toLocaleString('en-US');
+const income = g => g.sales.reduce((s, r) => s + r[3], 0);
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+let pin = '', filter = '';
+
+
+function render() {
+$('list').innerHTML = GROUPS.map((g, i) => `
+<article class="group" id="g${i + 1}" data-type="${esc(g.type)}">
+  ${pin ? `<button type="button" class="edit" data-id="${g.id}">แก้ไข<span class="sr"> ${esc(g.name)}</span></button>` : ''}
+  <h2>${esc(g.name)}</h2>
+  <p class="type">${esc(g.type)}</p>
+  <div class="cols">
+    <dl class="info">
+      <dt>ผลผลิต</dt><dd>${esc(g.output)}</dd>
+      <dt>ผลิตภัณฑ์</dt><dd>${esc(g.products)}</dd>
+      <dt>ประธานกลุ่ม</dt><dd>${esc(g.head)}</dd>
+      <dt>จำนวนสมาชิก</dt><dd>${g.members} ราย</dd>
+      <dt>ที่อยู่</dt><dd>${esc(g.addr)}</dd>
+    </dl>
+    <div>
+      <h3>ต้นทุนการผลิตและรายได้ปี 2569</h3>
+      <table>
+        <thead><tr><th scope="col">รายการ</th><th scope="col">ต้นทุน</th><th scope="col">รายได้ (บาท)</th></tr></thead>
+        <tbody>${g.sales.map(r => `<tr><td>${esc(r[0])}<small>${esc(r[1])}</small>${r[4] ? `<small>${esc(r[4])}</small>` : ''}</td><td>${esc(r[2])}</td><td>${baht(r[3])}</td></tr>`).join('')}</tbody>
+        <tfoot><tr><td colspan="2">รายได้รวม</td><td>${baht(income(g))}</td></tr></tfoot>
+      </table>
+    </div>
+  </div>
+  <section class="pain">
+    <h3>Pain Point</h3>
+    <dl>${g.pain.map((p, j) => !p ? '' : `<dt>${PAIN[j]}</dt><dd>${esc(p)}</dd>`).join('')}</dl>
+  </section>
+</article>`).join('');
+$('chips').innerHTML = ['', ...new Set(GROUPS.map(g => g.type))].map(t => `<button type="button" value="${esc(t)}">${esc(t) || 'ทั้งหมด'}</button>`).join('');
+show(GROUPS.some(g => g.type === filter) ? filter : '');
+}
+
+function show(type) {
+  filter = type;
+  const on = GROUPS.filter(g => !type || g.type === type);
+  document.querySelectorAll('.group').forEach(el => el.hidden = !!type && el.dataset.type !== type);
+  document.querySelectorAll('#chips button').forEach(b => b.setAttribute('aria-pressed', b.value === type));
+  $('count').textContent = on.length + ' กลุ่ม';
+  $('names').innerHTML = on.map(g => `<li><a href="#g${GROUPS.indexOf(g) + 1}">${esc(g.name)}</a></li>`).join('');
+}
+$('chips').addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(b.value); });
+render();
+
+// ---------- โหลดและแก้ไขข้อมูลผ่าน Apps Script ----------
+const dlg = $('dlg');
+async function call(body) {
+  let r;
+  try {
+    const res = await fetch(API_URL, body ? { method: 'POST', body: JSON.stringify({ pin, ...body }) } : undefined);
+    r = await res.json();
+  } catch (e) { throw new Error('เชื่อมต่อไม่ได้ กรุณาลองใหม่'); }
+  if (!r.ok) throw Object.assign(new Error(r.error || 'เกิดข้อผิดพลาด'), { auth: r.auth });
+  if (r.groups && r.groups.length) GROUPS = r.groups;
+}
+const field = (label, name, value = '', attr = '') => `<label>${label}<input name="${name}" value="${esc(value)}" ${attr}></label>`;
+const area = (label, name, value = '') => `<label>${label}<textarea name="${name}" maxlength="2000">${esc(value)}</textarea></label>`;
+function open(title, html, submitText, send) {
+  dlg.innerHTML = `<form><h2 id="dlgTitle">${title}</h2>${html}<div class="acts"><button type="button" data-close>ยกเลิก</button><button type="submit">${submitText}</button></div></form>`;
+  const form = dlg.firstChild, btn = form.querySelector('[type=submit]');
+  const err = Object.assign(document.createElement('p'), { className: 'err' });
+  err.setAttribute('role', 'alert');
+  form.querySelector('.acts').before(err);
+  form.querySelector('[data-close]').onclick = () => dlg.close();
+  form.onsubmit = async e => {
+    e.preventDefault();
+    if (btn.disabled) return;
+    btn.disabled = true; btn.textContent = 'กำลังส่ง…'; err.textContent = '';
+    try { await send(new FormData(form)); render(); setBtn(); dlg.close(); }
+    catch (x) { err.textContent = x.message; }
+    finally { btn.disabled = false; btn.textContent = submitText; }
+  };
+  dlg.showModal();
+}
+function setBtn() { $('editBtn').textContent = pin ? 'ออกจากโหมดแก้ไข' : 'แก้ไขข้อมูล'; }
+function login() {
+  open('เข้าโหมดแก้ไขข้อมูล', field('รหัสผ่าน', 'pin', '', 'type="password" autocomplete="current-password" required'), 'เข้าสู่ระบบ', async f => {
+    pin = f.get('pin');
+    try { await call({ action: 'login', seed: GROUPS }); } catch (e) { pin = ''; throw e; }
+  });
+}
+function editForm(g) {
+  const sale = i => { const s = g.sales[i] || [];
+    return `<fieldset><legend>ผลผลิต/ผลิตภัณฑ์ที่จำหน่าย รายการที่ ${i + 1}</legend><div class="two">
+      ${field('รายการ', 's0', s[0])}${field('ปริมาณ (เช่น 20 ตัว)', 's1', s[1])}
+      ${field('ต้นทุน (เช่น 400 บาท/ตัว)', 's2', s[2])}${field('รายได้ปี 2569 (บาท)', 's3', s[3], 'type="number" min="0" step="any" inputmode="decimal"')}</div>
+      ${field('หมายเหตุ', 's4', s[4])}</fieldset>`; };
+  open('แก้ไขข้อมูลกลุ่ม', field('ชื่อกลุ่ม', 'name', g.name, 'required')
+    + `<div class="two">${field('ประเภทกลุ่ม', 'type', g.type, 'required list="types"')}${field('จำนวนสมาชิก (ราย)', 'members', g.members, 'type="number" min="0" step="1" required')}</div>
+    <datalist id="types">${[...new Set(GROUPS.map(x => x.type))].map(t => `<option value="${esc(t)}">`).join('')}</datalist>`
+    + field('ประธานกลุ่ม', 'head', g.head) + area('ที่อยู่', 'addr', g.addr) + field('ผลผลิต', 'output', g.output) + area('ผลิตภัณฑ์', 'products', g.products)
+    + [0, 1, 2].map(sale).join('')
+    + `<fieldset><legend>Pain Point</legend>${PAIN.map((p, i) => area(p, 'pain', g.pain[i])).join('')}</fieldset>`,
+    'บันทึก', async f => {
+      const group = {}, col = [0, 1, 2, 3, 4].map(i => f.getAll('s' + i));
+      ['name', 'type', 'members', 'head', 'addr', 'output', 'products'].forEach(k => group[k] = f.get(k));
+      if (col[0].some((v, i) => !v.trim() && col.slice(1).some(c => c[i].trim()))) throw new Error('กรุณากรอกชื่อรายการที่จำหน่าย หรือล้างช่องอื่นในรายการนั้นให้ว่าง');
+      group.sales = col[0].map((v, i) => col.map(c => c[i])).filter(s => s[0].trim());
+      group.pain = f.getAll('pain');
+      await call({ action: 'update', id: g.id, before: g, group });
+    });
+}
+$('list').addEventListener('click', e => { const b = e.target.closest('.edit'); if (b) editForm(GROUPS.find(g => g.id === Number(b.dataset.id))); });
+$('editBtn').addEventListener('click', () => { if (!pin) return login(); pin = ''; render(); setBtn(); });
+if (API_URL) {
+  $('editBtn').hidden = false;
+  call().then(render).catch(() => {}); // โหลดไม่ได้ให้ใช้ข้อมูลตั้งต้นต่อ
+}
+</script>
+</body>
+</html>
