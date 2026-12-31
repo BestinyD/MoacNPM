@@ -74,7 +74,8 @@
   td{padding:8px 0 8px 10px;text-align:right;vertical-align:top;border-top:1px solid #e9dfc8}
   th:first-child,td:first-child{text-align:left;padding-left:0}
   th{white-space:nowrap}
-  @media (max-width:420px){td:nth-child(2){white-space:nowrap}}
+  td[colspan]{white-space:nowrap}
+  @media (max-width:420px){td:nth-child(2):not([colspan]){white-space:nowrap}}
   tfoot td{font-weight:600}
   tfoot tr:first-child td{border-top:2px solid #c99a3c}
   td small{display:block;font-size:.82rem;color:#4d607c}
@@ -111,7 +112,7 @@
     <section class="panel">
       <h2 id="count"></h2>
       <ol class="names" id="names"></ol>
-      <p class="note" id="note">ตัวเลขปี 2569 เป็นค่าคาดการณ์จากแผนพัฒนารายสินค้าของแต่ละกลุ่ม</p>
+      <p class="note" id="note">ตัวเลขปี 2569 เป็นค่าคาดการณ์จากแผนพัฒนารายสินค้าของแต่ละกลุ่ม รายได้คือยอดขายก่อนหักต้นทุน กำไรสุทธิเป็นตัวเลขที่ระบุในแผน</p>
     </section>
     <div class="chips" id="chips" role="group" aria-label="กรองตามประเภทกลุ่ม"></div>
     <div id="list"></div>
@@ -122,7 +123,7 @@
 <script src="export.js"></script>
 <script>
 // ที่มา: เล่มแผนพัฒนารายสินค้าเกษตรมูลค่าสูง (ข้อมูลพื้นฐาน, คาดการณ์ปี 2569, Pain Point)
-// net: กำไรสุทธิของกลุ่มปี 2569   sales: [รายการ, ผลผลิต, ต้นทุน, รายได้ปี 2569 (เก็บไว้แต่ไม่แสดง), หมายเหตุ]   map: พิกัดหรือลิงก์ Google Maps (ไม่บังคับ)   brief: ปัญหาหลักแบบสั้นสำหรับ PDF   pain: ต้นทุน, ผลผลิต, รายได้, บริหารจัดการ, การตลาด
+// net: กำไรสุทธิของกลุ่มปี 2569   sales: [รายการ, ผลผลิต, ต้นทุน, รายได้ปี 2569 (บาท), หมายเหตุ]   map: พิกัดหรือลิงก์ Google Maps (ไม่บังคับ)   brief: ปัญหาหลักแบบสั้นสำหรับ PDF   pain: ต้นทุน, ผลผลิต, รายได้, บริหารจัดการ, การตลาด
 const PAIN = ['การลดต้นทุน','การเพิ่มผลผลิต','การเพิ่มรายได้','การบริหารจัดการ','การตลาด'];
 // URL เว็บแอป Apps Script (ลงท้าย /exec) ดูวิธีติดตั้งใน apps-script/Code.gs ถ้าเว้นว่างจะไม่แสดงปุ่มแก้ไข ห้ามใส่รหัสผ่านในไฟล์นี้
 const API_URL = '';
@@ -206,6 +207,7 @@ let GROUPS = [
 ];
 const baht = n => n.toLocaleString('en-US');
 const hasNet = g => g.net !== '' && g.net != null;
+const income = g => g.sales.reduce((s, r) => s + r[3], 0);
 const $ = id => document.getElementById(id);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 // ลิงก์แผนที่: ใช้พิกัดหรือลิงก์ Google Maps ที่กรอกไว้ (g.map) ถ้าไม่มีให้ค้นหาจากที่อยู่โดยตัดบ้านเลขที่ออก
@@ -234,11 +236,11 @@ $('list').innerHTML = GROUPS.map((g, i) => `
       <dt>ที่อยู่</dt><dd>${esc(g.addr)}${g.addr || pinned(g) ? `<br><a class="map" href="${esc(mapUrl(g))}" target="_blank" rel="noopener">${pinned(g) ? 'เปิดตำแหน่งบน Google Maps' : 'ค้นหาที่อยู่บน Google Maps'}<span class="sr"> ${esc(g.name)}</span></a>` : ''}</dd>
     </dl>
     <div>
-      <h3>ต้นทุนการผลิตและกำไรสุทธิปี 2569</h3>
+      <h3>ต้นทุน รายได้ และกำไรปี 2569</h3>
       <table>
-        <thead><tr><th scope="col">รายการ</th><th scope="col">ต้นทุน</th></tr></thead>
-        <tbody>${g.sales.map(r => `<tr><td>${esc(r[0])}<small>${esc(r[1])}</small>${r[4] ? `<small>${esc(r[4])}</small>` : ''}</td><td>${esc(r[2])}</td></tr>`).join('')}</tbody>
-        <tfoot><tr><td>กำไรสุทธิ</td><td>${hasNet(g) ? baht(g.net) + ' บาท' : '-'}</td></tr></tfoot>
+        <thead><tr><th scope="col">รายการ</th><th scope="col">ต้นทุน</th><th scope="col">รายได้ (บาท)</th></tr></thead>
+        <tbody>${g.sales.map(r => `<tr><td>${esc(r[0])}<small>${esc(r[1])}</small>${r[4] ? `<small>${esc(r[4])}</small>` : ''}</td><td>${esc(r[2])}</td><td>${baht(r[3])}</td></tr>`).join('')}</tbody>
+        <tfoot><tr><td colspan="2">รายได้รวม</td><td>${baht(income(g))}</td></tr><tr><td colspan="2">กำไรสุทธิ</td><td>${hasNet(g) ? baht(g.net) : '-'}</td></tr></tfoot>
       </table>
     </div>
   </div>
@@ -313,7 +315,7 @@ function editForm(g) {
   const sale = i => { const s = g.sales[i] || [];
     return `<fieldset><legend>ผลผลิต/ผลิตภัณฑ์ที่จำหน่าย รายการที่ ${i + 1}</legend><div class="two">
       ${field('รายการ', 's0', s[0])}${field('ปริมาณ (เช่น 20 ตัว)', 's1', s[1])}
-      ${field('ต้นทุน (เช่น 400 บาท/ตัว)', 's2', s[2])}<input type="hidden" name="s3" value="${esc(s[3])}"></div>
+      ${field('ต้นทุน (เช่น 400 บาท/ตัว)', 's2', s[2])}${field('รายได้ปี 2569 (บาท)', 's3', s[3], 'type="number" min="0" step="any" inputmode="decimal"')}</div>
       ${field('หมายเหตุ', 's4', s[4])}</fieldset>`; };
   open('แก้ไขข้อมูลกลุ่ม', field('ชื่อกลุ่ม', 'name', g.name, 'required')
     + `<div class="two">${field('ประเภทกลุ่ม', 'type', g.type, 'required list="types"')}${field('จำนวนสมาชิก (ราย)', 'members', g.members, 'type="number" min="0" step="1" required')}</div>
@@ -324,7 +326,7 @@ function editForm(g) {
     'บันทึก', async f => {
       const group = {}, col = [0, 1, 2, 3, 4].map(i => f.getAll('s' + i));
       ['name', 'type', 'members', 'net', 'head', 'addr', 'output', 'products', 'brief', 'map'].forEach(k => group[k] = f.get(k));
-      if (col[0].some((v, i) => !v.trim() && [1, 2, 4].some(k => col[k][i].trim()))) throw new Error('กรุณากรอกชื่อรายการที่จำหน่าย หรือล้างช่องอื่นในรายการนั้นให้ว่าง');
+      if (col[0].some((v, i) => !v.trim() && col.slice(1).some(c => c[i].trim()))) throw new Error('กรุณากรอกชื่อรายการที่จำหน่าย หรือล้างช่องอื่นในรายการนั้นให้ว่าง');
       group.sales = col[0].map((v, i) => col.map(c => c[i])).filter(s => s[0].trim());
       group.pain = f.getAll('pain');
       if (group.map.trim() && !pinned({ map: group.map.trim() })) throw new Error('ช่องตำแหน่งต้องเป็นพิกัด หรือลิงก์จาก Google Maps');
