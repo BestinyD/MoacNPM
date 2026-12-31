@@ -15,7 +15,7 @@ const TEXT = ['name', 'type', 'head', 'addr', 'output', 'products'];
 const HEAD = ['ลำดับ', 'ชื่อกลุ่ม', 'ประเภทกลุ่ม', 'ประธานกลุ่ม', 'ที่อยู่', 'ผลผลิต', 'ผลิตภัณฑ์', 'จำนวนสมาชิก'];
 for (let i = 1; i <= SALES; i++) HEAD.push('รายการ ' + i, 'ปริมาณ ' + i, 'ต้นทุน ' + i, 'รายได้ปี 2569 (บาท) ' + i, 'หมายเหตุ ' + i);
 PAINS.forEach(p => HEAD.push('Pain Point ' + p));
-HEAD.push('สรุปปัญหาหลัก', 'ตำแหน่ง (พิกัดหรือลิงก์ Google Maps)');
+HEAD.push('สรุปปัญหาหลัก', 'ตำแหน่ง (พิกัดหรือลิงก์ Google Maps)', 'กำไรสุทธิปี 2569 (บาท)');
 
 function json_(o) {
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
@@ -23,6 +23,11 @@ function json_(o) {
 function num_(v) {
   const n = Number(String(v == null ? '' : v).replace(/,/g, ''));
   return isFinite(n) && n >= 0 ? n : 0;
+}
+// กำไรสุทธิติดลบได้ และเว้นว่างได้ถ้าไม่มีข้อมูล
+function net_(v) {
+  const s = String(v == null ? '' : v).replace(/,/g, '').trim();
+  return s === '' || !isFinite(Number(s)) ? '' : Number(s);
 }
 // ตัดเครื่องหมายนำหน้าที่ชีตจะตีความเป็นสูตร
 function text_(v) {
@@ -37,7 +42,7 @@ function toRow_(id, g) {
     else row.push('', '', '', '', '');
   }
   PAINS.forEach((p, i) => row.push(text_(pain[i])));
-  row.push(text_(g.brief), text_(g.map));
+  row.push(text_(g.brief), text_(g.map), net_(g.net));
   return row;
 }
 function toGroup_(r) {
@@ -50,8 +55,9 @@ function toGroup_(r) {
     if (r[c]) g.sales.push([r[c], r[c + 1], r[c + 2], num_(r[c + 3]), r[c + 4]]);
   }
   g.pain = PAINS.map((p, i) => r[8 + SALES * 5 + i]);
-  g.brief = r[HEAD.length - 2];
-  g.map = r[HEAD.length - 1];
+  g.brief = r[HEAD.length - 3];
+  g.map = r[HEAD.length - 2];
+  g.net = net_(r[HEAD.length - 1]);
   return g;
 }
 function rows_(sh) {
