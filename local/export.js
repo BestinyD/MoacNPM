@@ -36,9 +36,9 @@
     const R = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships', P = 'http://schemas.openxmlformats.org/package/2006', O = 'application/vnd.openxmlformats-officedocument.spreadsheetml.';
     const H0 = 4, col = i => String.fromCharCode(65 + i);
     const sheets = [
-      { name: 'สรุปรายกลุ่ม', head: ['ที่', 'ชื่อกลุ่ม', 'ประเภทกลุ่ม', 'ผลผลิต', 'ผลิตภัณฑ์', 'ที่อยู่', 'ประธานกลุ่ม', 'จำนวนสมาชิก (ราย)', 'รายได้ปี 2569 (บาท)', 'ต้นทุนการผลิต', ...o.pain.map(p => 'Pain Point: ' + p)],
-        widths: [6, 34, 16, 24, 30, 36, 24, 13, 16, 36, ...o.pain.map(() => 40)],
-        rows: o.groups.map((g, i) => [i + 1, g.name, g.type, g.output, g.products, g.addr, g.head, g.members, total(g), g.sales.map(s => `${s[0]}: ${s[2]}`).join('\n'), ...o.pain.map((_, k) => g.pain[k] || '-')]) },
+      { name: 'สรุปรายกลุ่ม', head: ['ที่', 'ชื่อกลุ่ม', 'ประเภทกลุ่ม', 'ผลผลิต', 'ผลิตภัณฑ์', 'ที่อยู่', 'ประธานกลุ่ม', 'จำนวนสมาชิก (ราย)', 'รายได้ปี 2569 (บาท)', 'ต้นทุนการผลิต', ...o.pain.map(p => 'Pain Point: ' + p), 'ตำแหน่ง (Google Maps)'],
+        widths: [6, 34, 16, 24, 30, 36, 24, 13, 16, 36, ...o.pain.map(() => 40), 44],
+        rows: o.groups.map((g, i) => [i + 1, g.name, g.type, g.output, g.products, g.addr, g.head, g.members, total(g), g.sales.map(s => `${s[0]}: ${s[2]}`).join('\n'), ...o.pain.map((_, k) => g.pain[k] || '-'), g.mapUrl]) },
       { name: 'ต้นทุนและรายได้ 2569', head: ['ที่', 'ชื่อกลุ่ม', 'รายการ', 'ปริมาณ', 'ต้นทุนการผลิต', 'รายได้ปี 2569 (บาท)', 'หมายเหตุ'], widths: [6, 44, 28, 18, 20, 18, 44],
         rows: o.groups.flatMap((g, i) => g.sales.map(s => [i + 1, g.name, s[0], s[1], s[2], s[3], s[4] || ''])) }
     ];
