@@ -37,10 +37,10 @@
     const R = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships', P = 'http://schemas.openxmlformats.org/package/2006', O = 'application/vnd.openxmlformats-officedocument.spreadsheetml.';
     const H0 = 4, col = i => String.fromCharCode(65 + i);
     const sheets = [
-      { name: 'สรุปรายกลุ่ม', head: ['ที่', 'ชื่อกลุ่ม', 'ประเภทกลุ่ม', 'ผลผลิต', 'ผลิตภัณฑ์', 'ที่อยู่', 'ประธานกลุ่ม', 'จำนวนสมาชิก (ราย)', 'ยอดขายปี 2569 (บาท)', 'รายได้สุทธิปี 2569 (บาท)', 'ต้นทุนการผลิต', ...o.pain.map(p => 'Pain Point: ' + p), 'ตำแหน่ง (Google Maps)'],
+      { name: 'สรุปรายกลุ่ม', head: ['ที่', 'ชื่อกลุ่ม', 'ประเภทกลุ่ม', 'ผลผลิต', 'ผลิตภัณฑ์', 'ที่อยู่', 'ประธานกลุ่ม', 'จำนวนสมาชิก (ราย)', 'รายได้ปี 2569 (บาท)', 'กำไรสุทธิปี 2569 (บาท)', 'ต้นทุนการผลิต', ...o.pain.map(p => 'Pain Point: ' + p), 'ตำแหน่ง (Google Maps)'],
         widths: [6, 34, 16, 24, 30, 36, 24, 13, 16, 16, 36, ...o.pain.map(() => 40), 44],
         rows: o.groups.map((g, i) => [i + 1, g.name, g.type, g.output, g.products, g.addr, g.head, g.members, total(g), hasNet(g) ? g.net : '-', g.sales.map(s => `${s[0]}: ${s[2]}`).join('\n'), ...o.pain.map((_, k) => g.pain[k] || '-'), g.mapUrl]) },
-      { name: 'ต้นทุนและยอดขาย 2569', head: ['ที่', 'ชื่อกลุ่ม', 'รายการ', 'ปริมาณ', 'ต้นทุนการผลิต', 'ยอดขายปี 2569 (บาท)', 'หมายเหตุ'], widths: [6, 44, 28, 18, 20, 18, 44],
+      { name: 'ต้นทุนและรายได้ 2569', head: ['ที่', 'ชื่อกลุ่ม', 'รายการ', 'ปริมาณ', 'ต้นทุนการผลิต', 'รายได้ปี 2569 (บาท)', 'หมายเหตุ'], widths: [6, 44, 28, 18, 20, 18, 44],
         rows: o.groups.flatMap((g, i) => g.sales.map(s => [i + 1, g.name, s[0], s[1], s[2], s[3], s[4] || ''])) }
     ];
     // ความกว้างโดยประมาณ ไม่นับสระและวรรณยุกต์ที่อยู่บนหรือล่างตัวอักษร
@@ -71,7 +71,7 @@
     const t = g.segment; if (a.length && (t.trim().length < 3 || /[(\-.\/]$/.test(a[a.length - 1]))) a[a.length - 1] += t; else a.push(t); return a; }, []);
   // ย่อที่อยู่เหลือ ต. และ อ.
   const place = a => { const m = /ตำบล\s*(\S+)\s+อำเภอ\s*(\S+)/.exec(a || ''); return m ? `ต.${m[1]} อ.${m[2]}` : a || ''; };
-  const COLS = [['ที่', 22], ['กลุ่ม', 166], ['ผลผลิต / ผลิตภัณฑ์', 128], ['สมาชิก', 52, 1], ['ต้นทุนการผลิต', 122], ['ยอดขาย 2569 (บาท)', 70, 1], ['รายได้สุทธิ 2569 (บาท)', 70, 1], ['ปัญหาหลัก (Pain Point)', 148]];
+  const COLS = [['ที่', 22], ['กลุ่ม', 166], ['ผลผลิต / ผลิตภัณฑ์', 128], ['สมาชิก', 52, 1], ['ต้นทุนการผลิต', 122], ['รายได้ 2569 (บาท)', 70, 1], ['กำไรสุทธิ 2569 (บาท)', 70, 1], ['ปัญหาหลัก (Pain Point)', 148]];
   window.exportPdf = async function (o) {
     await Promise.race([Promise.all([400, 600].map(w => document.fonts.load(`${w} 20px Sarabun`, 'กขค abc 123'))).catch(() => {}), new Promise(ok => setTimeout(ok, 5000))]);
     const c = document.createElement('canvas'), x = c.getContext('2d'), pages = [c]; c.width = Math.round(W * S); c.height = Math.round(H * S); x.scale(S, S);

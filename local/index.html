@@ -112,7 +112,7 @@
     <section class="panel">
       <h2 id="count"></h2>
       <ol class="names" id="names"></ol>
-      <p class="note" id="note">ตัวเลขปี 2569 เป็นค่าคาดการณ์จากแผนพัฒนารายสินค้าของแต่ละกลุ่ม ยอดขายคือรายได้ก่อนหักต้นทุน รายได้สุทธิเป็นตัวเลขที่ระบุในแผน</p>
+      <p class="note" id="note">ตัวเลขปี 2569 เป็นค่าคาดการณ์จากแผนพัฒนารายสินค้าของแต่ละกลุ่ม รายได้คือยอดขายก่อนหักต้นทุน กำไรสุทธิเป็นตัวเลขที่ระบุในแผน</p>
     </section>
     <div class="chips" id="chips" role="group" aria-label="กรองตามประเภทกลุ่ม"></div>
     <div id="list"></div>
@@ -123,7 +123,7 @@
 <script src="export.js"></script>
 <script>
 // ที่มา: เล่มแผนพัฒนารายสินค้าเกษตรมูลค่าสูง (ข้อมูลพื้นฐาน, คาดการณ์ปี 2569, Pain Point)
-// net: รายได้สุทธิของกลุ่มปี 2569   sales: [รายการ, ผลผลิต, ต้นทุน, ยอดขายปี 2569 (บาท), หมายเหตุ]   map: พิกัดหรือลิงก์ Google Maps (ไม่บังคับ)   brief: ปัญหาหลักแบบสั้นสำหรับ PDF   pain: ต้นทุน, ผลผลิต, รายได้, บริหารจัดการ, การตลาด
+// net: กำไรสุทธิของกลุ่มปี 2569   sales: [รายการ, ผลผลิต, ต้นทุน, รายได้ปี 2569 (บาท), หมายเหตุ]   map: พิกัดหรือลิงก์ Google Maps (ไม่บังคับ)   brief: ปัญหาหลักแบบสั้นสำหรับ PDF   pain: ต้นทุน, ผลผลิต, รายได้, บริหารจัดการ, การตลาด
 const PAIN = ['การลดต้นทุน','การเพิ่มผลผลิต','การเพิ่มรายได้','การบริหารจัดการ','การตลาด'];
 // URL เว็บแอป Apps Script (ลงท้าย /exec) ดูวิธีติดตั้งใน apps-script/Code.gs ถ้าเว้นว่างจะไม่แสดงปุ่มแก้ไข ห้ามใส่รหัสผ่านในไฟล์นี้
 const API_URL = '';
@@ -236,11 +236,11 @@ $('list').innerHTML = GROUPS.map((g, i) => `
       <dt>ที่อยู่</dt><dd>${esc(g.addr)}${g.addr || pinned(g) ? `<br><a class="map" href="${esc(mapUrl(g))}" target="_blank" rel="noopener">${pinned(g) ? 'เปิดตำแหน่งบน Google Maps' : 'ค้นหาที่อยู่บน Google Maps'}<span class="sr"> ${esc(g.name)}</span></a>` : ''}</dd>
     </dl>
     <div>
-      <h3>ต้นทุนการผลิตและรายได้ปี 2569</h3>
+      <h3>ต้นทุน รายได้ และกำไรปี 2569</h3>
       <table>
-        <thead><tr><th scope="col">รายการ</th><th scope="col">ต้นทุน</th><th scope="col">ยอดขาย (บาท)</th></tr></thead>
+        <thead><tr><th scope="col">รายการ</th><th scope="col">ต้นทุน</th><th scope="col">รายได้ (บาท)</th></tr></thead>
         <tbody>${g.sales.map(r => `<tr><td>${esc(r[0])}<small>${esc(r[1])}</small>${r[4] ? `<small>${esc(r[4])}</small>` : ''}</td><td>${esc(r[2])}</td><td>${baht(r[3])}</td></tr>`).join('')}</tbody>
-        <tfoot><tr><td colspan="2">ยอดขายรวม</td><td>${baht(income(g))}</td></tr><tr><td colspan="2">รายได้สุทธิ</td><td>${hasNet(g) ? baht(g.net) : '-'}</td></tr></tfoot>
+        <tfoot><tr><td colspan="2">รายได้รวม</td><td>${baht(income(g))}</td></tr><tr><td colspan="2">กำไรสุทธิ</td><td>${hasNet(g) ? baht(g.net) : '-'}</td></tr></tfoot>
       </table>
     </div>
   </div>
@@ -315,12 +315,12 @@ function editForm(g) {
   const sale = i => { const s = g.sales[i] || [];
     return `<fieldset><legend>ผลผลิต/ผลิตภัณฑ์ที่จำหน่าย รายการที่ ${i + 1}</legend><div class="two">
       ${field('รายการ', 's0', s[0])}${field('ปริมาณ (เช่น 20 ตัว)', 's1', s[1])}
-      ${field('ต้นทุน (เช่น 400 บาท/ตัว)', 's2', s[2])}${field('ยอดขายปี 2569 (บาท)', 's3', s[3], 'type="number" min="0" step="any" inputmode="decimal"')}</div>
+      ${field('ต้นทุน (เช่น 400 บาท/ตัว)', 's2', s[2])}${field('รายได้ปี 2569 (บาท)', 's3', s[3], 'type="number" min="0" step="any" inputmode="decimal"')}</div>
       ${field('หมายเหตุ', 's4', s[4])}</fieldset>`; };
   open('แก้ไขข้อมูลกลุ่ม', field('ชื่อกลุ่ม', 'name', g.name, 'required')
     + `<div class="two">${field('ประเภทกลุ่ม', 'type', g.type, 'required list="types"')}${field('จำนวนสมาชิก (ราย)', 'members', g.members, 'type="number" min="0" step="1" required')}</div>
     <datalist id="types">${[...new Set(GROUPS.map(x => x.type))].map(t => `<option value="${esc(t)}">`).join('')}</datalist>`
-    + field('รายได้สุทธิของกลุ่มปี 2569 (บาท)', 'net', g.net, 'type="number" step="any"') + field('ประธานกลุ่ม', 'head', g.head) + area('ที่อยู่', 'addr', g.addr) + field('ตำแหน่ง: พิกัด เช่น 17.123456, 104.123456 หรือลิงก์จาก Google Maps (เว้นว่างได้)', 'map', g.map) + field('ผลผลิต', 'output', g.output) + area('ผลิตภัณฑ์', 'products', g.products)
+    + field('กำไรสุทธิของกลุ่มปี 2569 (บาท)', 'net', g.net, 'type="number" step="any"') + field('ประธานกลุ่ม', 'head', g.head) + area('ที่อยู่', 'addr', g.addr) + field('ตำแหน่ง: พิกัด เช่น 17.123456, 104.123456 หรือลิงก์จาก Google Maps (เว้นว่างได้)', 'map', g.map) + field('ผลผลิต', 'output', g.output) + area('ผลิตภัณฑ์', 'products', g.products)
     + [0, 1, 2].map(sale).join('')
     + `<fieldset><legend>Pain Point</legend>${PAIN.map((p, i) => area(p, 'pain', g.pain[i])).join('')}${area('สรุปปัญหาหลักแบบสั้น (แสดงใน PDF สำหรับผู้บริหาร)', 'brief', g.brief)}</fieldset>`,
     'บันทึก', async f => {

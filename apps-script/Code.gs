@@ -13,9 +13,9 @@ const SALES = 3; // จำนวนรายการผลผลิต/ผล�
 const PAINS = ['การลดต้นทุน', 'การเพิ่มผลผลิต', 'การเพิ่มรายได้', 'การบริหารจัดการ', 'การตลาด'];
 const TEXT = ['name', 'type', 'head', 'addr', 'output', 'products'];
 const HEAD = ['ลำดับ', 'ชื่อกลุ่ม', 'ประเภทกลุ่ม', 'ประธานกลุ่ม', 'ที่อยู่', 'ผลผลิต', 'ผลิตภัณฑ์', 'จำนวนสมาชิก'];
-for (let i = 1; i <= SALES; i++) HEAD.push('รายการ ' + i, 'ปริมาณ ' + i, 'ต้นทุน ' + i, 'ยอดขายปี 2569 (บาท) ' + i, 'หมายเหตุ ' + i);
+for (let i = 1; i <= SALES; i++) HEAD.push('รายการ ' + i, 'ปริมาณ ' + i, 'ต้นทุน ' + i, 'รายได้ปี 2569 (บาท) ' + i, 'หมายเหตุ ' + i);
 PAINS.forEach(p => HEAD.push('Pain Point ' + p));
-HEAD.push('สรุปปัญหาหลัก', 'ตำแหน่ง (พิกัดหรือลิงก์ Google Maps)', 'รายได้สุทธิปี 2569 (บาท)');
+HEAD.push('สรุปปัญหาหลัก', 'ตำแหน่ง (พิกัดหรือลิงก์ Google Maps)', 'กำไรสุทธิปี 2569 (บาท)');
 
 function json_(o) {
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
@@ -24,7 +24,7 @@ function num_(v) {
   const n = Number(String(v == null ? '' : v).replace(/,/g, ''));
   return isFinite(n) && n >= 0 ? n : 0;
 }
-// รายได้สุทธิติดลบได้ และเว้นว่างได้ถ้าไม่มีข้อมูล
+// กำไรสุทธิติดลบได้ และเว้นว่างได้ถ้าไม่มีข้อมูล
 function net_(v) {
   const s = String(v == null ? '' : v).replace(/,/g, '').trim();
   return s === '' || !isFinite(Number(s)) ? '' : Number(s);
