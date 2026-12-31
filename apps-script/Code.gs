@@ -15,6 +15,7 @@ const TEXT = ['name', 'type', 'head', 'addr', 'output', 'products'];
 const HEAD = ['ลำดับ', 'ชื่อกลุ่ม', 'ประเภทกลุ่ม', 'ประธานกลุ่ม', 'ที่อยู่', 'ผลผลิต', 'ผลิตภัณฑ์', 'จำนวนสมาชิก'];
 for (let i = 1; i <= SALES; i++) HEAD.push('รายการ ' + i, 'ปริมาณ ' + i, 'ต้นทุน ' + i, 'รายได้ปี 2569 (บาท) ' + i, 'หมายเหตุ ' + i);
 PAINS.forEach(p => HEAD.push('Pain Point ' + p));
+HEAD.push('สรุปปัญหาหลัก');
 
 function json_(o) {
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
@@ -36,6 +37,7 @@ function toRow_(id, g) {
     else row.push('', '', '', '', '');
   }
   PAINS.forEach((p, i) => row.push(text_(pain[i])));
+  row.push(text_(g.brief));
   return row;
 }
 function toGroup_(r) {
@@ -48,6 +50,7 @@ function toGroup_(r) {
     if (r[c]) g.sales.push([r[c], r[c + 1], r[c + 2], num_(r[c + 3]), r[c + 4]]);
   }
   g.pain = PAINS.map((p, i) => r[8 + SALES * 5 + i]);
+  g.brief = r[HEAD.length - 1];
   return g;
 }
 function rows_(sh) {

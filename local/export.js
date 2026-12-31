@@ -63,64 +63,55 @@
     ]), o.file, 'xlsx');
   };
 
-  // ---------- PDF (A4) วาดแต่ละหน้าด้วย canvas เพื่อให้สระและวรรณยุกต์ไทยวางถูกตำแหน่ง ----------
-  const W = 595, H = 842, S = 2.8, L = 40, R = W - 40, FF = 'Sarabun, "Noto Sans Thai", "Thonburi", "Tahoma", sans-serif';
-  const C = { navy: '#1b3f73', gold: '#c99a3c', brown: '#7a4f10', ink: '#1f2937', mute: '#5b6472', line: '#e6dcc6' };
+  // ---------- PDF สรุปสำหรับผู้บริหาร A4 แนวนอนหน้าเดียว วาดด้วย canvas เพื่อให้สระและวรรณยุกต์ไทยวางถูกตำแหน่ง ----------
+  const W = 842, H = 595, S = 2.8, L = 32, R = W - 32, FF = 'Sarabun, "Noto Sans Thai", "Thonburi", "Tahoma", sans-serif';
+  const C = { navy: '#1b3f73', gold: '#c99a3c', cream: '#fff8ea', ink: '#1f2937', mute: '#5b6472', line: '#e6dcc6' };
   const words = s => !(window.Intl && Intl.Segmenter) ? s.match(/\S+\s*/g) || [] : [...new Intl.Segmenter('th', { granularity: 'word' }).segment(s)].reduce((a, g) => {
     const t = g.segment; if (a.length && (t.trim().length < 3 || /[(\-.\/]$/.test(a[a.length - 1]))) a[a.length - 1] += t; else a.push(t); return a; }, []);
+  // ย่อที่อยู่เหลือ ต. และ อ.
+  const place = a => { const m = /ตำบล\s*(\S+)\s+อำเภอ\s*(\S+)/.exec(a || ''); return m ? `ต.${m[1]} อ.${m[2]}` : a || ''; };
+  const COLS = [['ที่', 22], ['กลุ่ม', 176], ['ผลผลิต / ผลิตภัณฑ์', 140], ['สมาชิก', 58, 1], ['ต้นทุนการผลิต', 128], ['รายได้ปี 2569 (บาท)', 82, 1], ['ปัญหาหลัก (Pain Point)', 172]];
   window.exportPdf = async function (o) {
     await Promise.race([Promise.all([400, 600].map(w => document.fonts.load(`${w} 20px Sarabun`, 'กขค abc 123'))).catch(() => {}), new Promise(ok => setTimeout(ok, 5000))]);
-    const pages = []; let x;
+    const c = document.createElement('canvas'), x = c.getContext('2d'), pages = [c]; c.width = Math.round(W * S); c.height = Math.round(H * S); x.scale(S, S);
     const text = (s, px, py, size, color, w = 400, al = 'left') => { x.fillStyle = color; x.textAlign = al; x.font = `${w} ${size}px ${FF}`; x.fillText(String(s), px, py); };
     const rect = (a, b, w, h, c) => { x.fillStyle = c; x.fillRect(a, b, w, h); };
-    const page = () => { const c = document.createElement('canvas'); c.width = Math.round(W * S); c.height = Math.round(H * S); x = c.getContext('2d'); x.scale(S, S); rect(0, 0, W, H, '#fff'); pages.push(c); };
     const wrap = (s, max, size, w = 400) => {
-      x.font = `${w} ${size}px ${FF}`; const out = [], fit = t => x.measureText(t.trimEnd()).width <= max;
-      String(s ?? '').split('\n').forEach(part => {
-        let cur = '';
-        const add = t => { if (fit(cur + t)) cur += t; else { if (cur.trim()) out.push(cur.trim()); cur = t.trimStart(); } };
-        words(part).forEach(t => fit(t) ? add(t) : [...t].forEach(add));
-        if (cur.trim()) out.push(cur.trim());
-      });
-      return out.length ? out : ['-'];
+      x.font = `${w} ${size}px ${FF}`; const out = [], fit = t => x.measureText(t.trimEnd()).width <= max; let cur = '';
+      const add = t => { if (fit(cur + t)) cur += t; else { if (cur.trim()) out.push(cur.trim()); cur = t.trimStart(); } };
+      words(String(s ?? '')).forEach(t => fit(t) ? add(t) : [...t].forEach(add));
+      if (cur.trim()) out.push(cur.trim()); return out;
     };
-    const FS = 10, LH = 14, mid = L + 256, cCost = R - 78;
-    // วาดหนึ่งกลุ่มเริ่มที่ y แล้วคืนตำแหน่งท้าย ถ้า draw เป็น false จะวัดความสูงอย่างเดียว
-    const block = (g, i, y, draw) => {
-      const T = (...a) => { if (draw) text(...a); }, B = (...a) => { if (draw) rect(...a); };
-      const para = (s, px, py, max, color = C.ink, size = FS, w = 400) => { const a = wrap(s, max, size, w); a.forEach((t, k) => T(t, px, py + k * LH, size, color, w)); return py + a.length * LH; };
-      const names = wrap(`${i + 1}. ${g.name}`, R - L - 120, 12.5, 600), h = names.length * 17 + 9;
-      B(L, y, R - L, h, C.navy); B(L, y, 4, h, C.gold);
-      names.forEach((t, k) => T(t, L + 14, y + 17 + k * 17, 12.5, '#fff', 600));
-      T(g.type, R - 10, y + 17, 10, '#f3e3bd', 400, 'right');
-      const top = y + h + 16; let a = top, b = top;
-      [['ผลผลิต', g.output], ['ผลิตภัณฑ์', g.products], ['ประธานกลุ่ม', g.head], ['จำนวนสมาชิก', `${num(g.members)} ราย`], ['ที่อยู่', g.addr]].forEach(([k, v]) => { T(k, L, a, FS, C.brown, 600); a = para(v, L + 70, a, mid - L - 92) + 3; });
-      T('ต้นทุนและรายได้ปี 2569', mid, b, FS, C.brown, 600); T('ต้นทุน', cCost, b, FS, C.brown, 600, 'right'); T('รายได้ (บาท)', R, b, FS, C.brown, 600, 'right');
-      b += 6; B(mid, b, R - mid, .8, C.gold); b += 13;
-      g.sales.forEach(s => {
-        const y0 = b, cost = wrap(s[2], 76, FS); cost.forEach((t, k) => T(t, cCost, y0 + k * LH, FS, C.ink, 400, 'right')); T(num(s[3]), R, y0, FS, C.ink, 400, 'right');
-        b = para(s[0], mid, b, cCost - mid - 82); b = para(s[1] || '-', mid, b, cCost - mid - 82, C.mute, 9);
-        b = Math.max(b, y0 + cost.length * LH);
-        if (s[4]) b = para(s[4], mid, b, R - mid, C.mute, 9);
-        B(mid, b - 9, R - mid, .5, C.line); b += 5;
-      });
-      T('รายได้รวม', mid, b, FS, C.navy, 600); T(num(total(g)), R, b, FS, C.navy, 600, 'right'); b += LH;
-      y = Math.max(a, b) + 2; B(L, y - 9, R - L, .5, C.line); y += 6;
-      T('Pain Point', L, y, 10.5, C.navy, 600); y += 15;
-      o.pain.forEach((p, k) => { if (g.pain[k]) { T(p, L, y, FS, C.brown, 600); y = para(g.pain[k], L + 92, y, R - L - 92) + 2; } });
-      return y + 10;
-    };
-    page();
-    rect(0, 0, W, 84, C.navy); rect(0, 84, W, 3, C.gold);
-    text(o.title, L, 36, 18, '#fff', 600); text(OFFICE, L, 54, 10.5, '#f3e3bd'); text(asOf(o), L, 70, 10, '#dbe5f3');
-    let y = 104;
-    o.groups.forEach((g, i) => {
-      if (y + block(g, i, 0, false) > H - 40 && y > 104) { page(); rect(0, 0, W, 6, C.navy); rect(0, 6, W, 2, C.gold); y = 28; }
-      y = block(g, i, y, true);
+    const TOP = 74, HEAD = 34, FOOT = 40; let star = false;
+    // แต่ละช่องเป็นรายการบรรทัด [ข้อความ, สี, น้ำหนัก]
+    const layout = fs => o.groups.map((g, i) => {
+      const cell = (k, parts) => parts.flatMap(([s, col = C.ink, w = 400]) => wrap(s, COLS[k][1] - 12, fs, w).map(t => [t, col, w]));
+      const cells = [[[i + 1, C.mute]], cell(1, [[g.name, C.navy, 600], [`${g.type}  ${place(g.addr)}`, C.mute], [`ประธาน: ${g.head || '-'}`]]),
+        cell(2, [[g.output || '-', C.ink, 600], [g.products]]), [[`${num(g.members)} ราย`]],
+        cell(4, g.sales.map(s => { if (s[4]) star = true; return [`${s[0]} ${s[2] || '-'}${s[4] ? '*' : ''}`]; })), [[num(total(g)), C.navy, 600]],
+        cell(6, [[g.brief || g.pain.filter(Boolean).slice(0, 2).join(' / ') || '-']])];
+      return { cells, h: Math.max(...cells.map(a => a.length)) * fs * 1.36 + fs };
     });
-    pages.forEach((c, i) => { x = c.getContext('2d'); rect(L, H - 32, R - L, .6, C.line); text(o.note, L, H - 19, 8, C.mute); text(`หน้า ${i + 1}/${pages.length}`, R, H - 19, 8.5, C.mute, 400, 'right'); });
+    // ลดขนาดตัวอักษรจนทุกกลุ่มพอดีในหน้าเดียว
+    let fs = 11, rows; const room = H - FOOT - TOP - HEAD - 24;
+    do { fs -= .25; rows = layout(fs); } while (fs > 5 && rows.reduce((n, r) => n + r.h, 0) > room);
 
-    // รวมภาพทุกหน้าเป็นไฟล์ PDF
+    rect(0, 0, W, H, '#fff'); rect(0, 0, W, 58, C.navy); rect(0, 58, W, 3, C.gold);
+    text(o.title, L, 27, 18, '#fff', 600); text(OFFICE, L, 45, 10.5, '#f3e3bd'); text(asOf(o), R, 45, 10, '#dbe5f3', 400, 'right');
+    const at0 = COLS.map((_, k) => L + COLS.slice(0, k).reduce((n, c) => n + c[1], 0)), put1 = (s, k, y, size, col, w) => COLS[k][2] ? text(s, at0[k] + COLS[k][1] - 10, y, size, col, w, 'right') : text(s, at0[k] + 6, y, size, col, w);
+    let y = TOP; rect(L, y, R - L, HEAD, C.navy);
+    COLS.forEach(([t, w], k) => { const a = wrap(t, w - 10, 10, 600); a.forEach((v, n) => put1(v, k, y + 21 - (a.length - 1) * 6.5 + n * 13, 10, '#fff', 600)); });
+    y += HEAD;
+    rows.forEach((r, i) => {
+      if (i % 2) rect(L, y, R - L, r.h, C.cream);
+      r.cells.forEach((a, k) => a.forEach(([s, col = C.ink, w = 400], n) => put1(s, k, y + fs * 1.45 + n * fs * 1.36, fs, col, w)));
+      y += r.h; rect(L, y - .5, R - L, .5, C.line);
+    });
+    rect(L, y, R - L, 1.2, C.gold); y += 16;
+    put1('รวม', 1, y, 11, C.navy, 600); put1(`${num(o.groups.reduce((n, g) => n + g.members, 0))} ราย`, 3, y, 11, C.navy, 600); put1(num(o.groups.reduce((n, g) => n + total(g), 0)), 5, y, 11, C.navy, 600);
+    text(o.note, L, H - 26, 8.5, C.mute); if (star) text('* หน่วยของต้นทุนหรือรายละเอียดอื่น ดูหมายเหตุในหน้าเว็บหรือไฟล์ Excel', L, H - 14, 8.5, C.mute);
+
+    // แปลงภาพเป็นไฟล์ PDF
     const out = [], pos = []; let at = 0;
     const put = b => { b = typeof b === 'string' ? enc.encode(b) : b; out.push(b); at += b.length; };
     const obj = (n, d, data) => { pos[n] = at; put(`${n} 0 obj\n${d}\n`); if (data) { put('stream\n'); put(data); put('\nendstream\n'); } put('endobj\n'); };
