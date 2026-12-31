@@ -6,7 +6,6 @@
   const enc = new TextEncoder(), p2 = n => String(n).padStart(2, '0');
   const num = n => Number(n).toLocaleString('en-US');
   const hasNet = g => g.net !== '' && g.net != null;
-  const total = g => g.sales.reduce((s, r) => s + r[3], 0);
   const asOf = o => { const d = new Date(); return `ข้อมูล ณ วันที่ ${d.getDate()} ${ML[d.getMonth()]} ${d.getFullYear() + 543}  |  ${o.groups.length} กลุ่ม` + (o.filter ? `  |  เฉพาะ: ${o.filter}` : ''); };
   function save(blob, file, ext) {
     const d = new Date(), a = document.createElement('a'); a.href = URL.createObjectURL(blob);
@@ -37,11 +36,11 @@
     const R = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships', P = 'http://schemas.openxmlformats.org/package/2006', O = 'application/vnd.openxmlformats-officedocument.spreadsheetml.';
     const H0 = 4, col = i => String.fromCharCode(65 + i);
     const sheets = [
-      { name: 'สรุปรายกลุ่ม', head: ['ที่', 'ชื่อกลุ่ม', 'ประเภทกลุ่ม', 'ผลผลิต', 'ผลิตภัณฑ์', 'ที่อยู่', 'ประธานกลุ่ม', 'จำนวนสมาชิก (ราย)', 'รายได้ปี 2569 (บาท)', 'กำไรสุทธิปี 2569 (บาท)', 'ต้นทุนการผลิต', ...o.pain.map(p => 'Pain Point: ' + p), 'ตำแหน่ง (Google Maps)'],
-        widths: [6, 34, 16, 24, 30, 36, 24, 13, 16, 16, 36, ...o.pain.map(() => 40), 44],
-        rows: o.groups.map((g, i) => [i + 1, g.name, g.type, g.output, g.products, g.addr, g.head, g.members, total(g), hasNet(g) ? g.net : '-', g.sales.map(s => `${s[0]}: ${s[2]}`).join('\n'), ...o.pain.map((_, k) => g.pain[k] || '-'), g.mapUrl]) },
-      { name: 'ต้นทุนและรายได้ 2569', head: ['ที่', 'ชื่อกลุ่ม', 'รายการ', 'ปริมาณ', 'ต้นทุนการผลิต', 'รายได้ปี 2569 (บาท)', 'หมายเหตุ'], widths: [6, 44, 28, 18, 20, 18, 44],
-        rows: o.groups.flatMap((g, i) => g.sales.map(s => [i + 1, g.name, s[0], s[1], s[2], s[3], s[4] || ''])) }
+      { name: 'สรุปรายกลุ่ม', head: ['ที่', 'ชื่อกลุ่ม', 'ประเภทกลุ่ม', 'ผลผลิต', 'ผลิตภัณฑ์', 'ที่อยู่', 'ประธานกลุ่ม', 'จำนวนสมาชิก (ราย)', 'กำไรสุทธิปี 2569 (บาท)', 'ต้นทุนการผลิต', ...o.pain.map(p => 'Pain Point: ' + p), 'ตำแหน่ง (Google Maps)'],
+        widths: [6, 34, 16, 24, 30, 36, 24, 13, 16, 36, ...o.pain.map(() => 40), 44],
+        rows: o.groups.map((g, i) => [i + 1, g.name, g.type, g.output, g.products, g.addr, g.head, g.members, hasNet(g) ? g.net : '-', g.sales.map(s => `${s[0]}: ${s[2]}`).join('\n'), ...o.pain.map((_, k) => g.pain[k] || '-'), g.mapUrl]) },
+      { name: 'ต้นทุนการผลิต 2569', head: ['ที่', 'ชื่อกลุ่ม', 'รายการ', 'ปริมาณ', 'ต้นทุนการผลิต', 'หมายเหตุ'], widths: [6, 44, 28, 18, 20, 44],
+        rows: o.groups.flatMap((g, i) => g.sales.map(s => [i + 1, g.name, s[0], s[1], s[2], s[4] || ''])) }
     ];
     // ความกว้างโดยประมาณ ไม่นับสระและวรรณยุกต์ที่อยู่บนหรือล่างตัวอักษร
     const lines = (v, w) => String(v).split('\n').reduce((n, t) => n + (Math.ceil(t.replace(/[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]/g, '').length / (w * .85)) || 1), 0);
@@ -71,7 +70,7 @@
     const t = g.segment; if (a.length && (t.trim().length < 3 || /[(\-.\/]$/.test(a[a.length - 1]))) a[a.length - 1] += t; else a.push(t); return a; }, []);
   // ย่อที่อยู่เหลือ ต. และ อ.
   const place = a => { const m = /ตำบล\s*(\S+)\s+อำเภอ\s*(\S+)/.exec(a || ''); return m ? `ต.${m[1]} อ.${m[2]}` : a || ''; };
-  const COLS = [['ที่', 22], ['กลุ่ม', 166], ['ผลผลิต / ผลิตภัณฑ์', 128], ['สมาชิก', 52, 1], ['ต้นทุนการผลิต', 122], ['รายได้ 2569 (บาท)', 70, 1], ['กำไรสุทธิ 2569 (บาท)', 70, 1], ['ปัญหาหลัก (Pain Point)', 148]];
+  const COLS = [['ที่', 22], ['กลุ่ม', 178], ['ผลผลิต / ผลิตภัณฑ์', 140], ['สมาชิก', 52, 1], ['ต้นทุนการผลิต', 136], ['กำไรสุทธิ 2569 (บาท)', 70, 1], ['ปัญหาหลัก (Pain Point)', 180]];
   window.exportPdf = async function (o) {
     await Promise.race([Promise.all([400, 600].map(w => document.fonts.load(`${w} 20px Sarabun`, 'กขค abc 123'))).catch(() => {}), new Promise(ok => setTimeout(ok, 5000))]);
     const c = document.createElement('canvas'), x = c.getContext('2d'), pages = [c]; c.width = Math.round(W * S); c.height = Math.round(H * S); x.scale(S, S);
@@ -89,8 +88,8 @@
       const cell = (k, parts) => parts.flatMap(([s, col = C.ink, w = 400]) => wrap(s, COLS[k][1] - 12, fs, w).map(t => [t, col, w]));
       const cells = [[[i + 1, C.mute]], cell(1, [[g.name, C.navy, 600], [`${g.type}  ${place(g.addr)}`, C.mute], [`ประธาน: ${g.head || '-'}`]]),
         cell(2, [[g.output || '-', C.ink, 600], [g.products]]), [[`${num(g.members)} ราย`]],
-        cell(4, g.sales.map(s => { if (s[4]) star = true; return [`${s[0]} ${s[2] || '-'}${s[4] ? '*' : ''}`]; })), [[num(total(g))]], [[hasNet(g) ? num(g.net) : '-', C.navy, 600]],
-        cell(7, [[g.brief || g.pain.filter(Boolean).slice(0, 2).join(' / ') || '-']])];
+        cell(4, g.sales.map(s => { if (s[4]) star = true; return [`${s[0]} ${s[2] || '-'}${s[4] ? '*' : ''}`]; })), [[hasNet(g) ? num(g.net) : '-', C.navy, 600]],
+        cell(6, [[g.brief || g.pain.filter(Boolean).slice(0, 2).join(' / ') || '-']])];
       return { cells, h: Math.max(...cells.map(a => a.length)) * fs * 1.36 + fs };
     });
     // ลดขนาดตัวอักษรจนทุกกลุ่มพอดีในหน้าเดียว
