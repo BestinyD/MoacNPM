@@ -93,7 +93,7 @@
       return { cells, h: Math.max(...cells.map(a => a.length)) * fs * 1.36 + fs };
     });
     // ลดขนาดตัวอักษรจนทุกกลุ่มพอดีในหน้าเดียว
-    let fs = 11, rows; const room = H - FOOT - TOP - HEAD - 24;
+    let fs = 11, rows; const room = H - FOOT - TOP - HEAD - 8;
     do { fs -= .25; rows = layout(fs); } while (fs > 5 && rows.reduce((n, r) => n + r.h, 0) > room);
 
     rect(0, 0, W, H, '#fff'); rect(0, 0, W, 58, C.navy); rect(0, 58, W, 3, C.gold);
@@ -107,8 +107,7 @@
       r.cells.forEach((a, k) => a.forEach(([s, col = C.ink, w = 400], n) => put1(s, k, y + fs * 1.45 + n * fs * 1.36, fs, col, w)));
       y += r.h; rect(L, y - .5, R - L, .5, C.line);
     });
-    rect(L, y, R - L, 1.2, C.gold); y += 16;
-    put1('รวม', 1, y, 11, C.navy, 600); put1(`${num(o.groups.reduce((n, g) => n + g.members, 0))} ราย`, 3, y, 11, C.navy, 600); put1(num(o.groups.reduce((n, g) => n + total(g), 0)), 5, y, 11, C.navy, 600);
+    rect(L, y, R - L, 1.2, C.gold);
     text(o.note, L, H - 26, 8.5, C.mute); if (star) text('* หน่วยของต้นทุนหรือรายละเอียดอื่น ดูหมายเหตุในหน้าเว็บหรือไฟล์ Excel', L, H - 14, 8.5, C.mute);
 
     // แปลงภาพเป็นไฟล์ PDF
