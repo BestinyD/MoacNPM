@@ -126,7 +126,7 @@
 // net: กำไรสุทธิของกลุ่มปี 2569   sales: [รายการ, ผลผลิต, ต้นทุน, รายได้ปี 2569 (บาท), หมายเหตุ]   map: พิกัดหรือลิงก์ Google Maps (ไม่บังคับ)   brief: ปัญหาหลักแบบสั้นสำหรับ PDF   pain: ต้นทุน, ผลผลิต, รายได้, บริหารจัดการ, การตลาด
 const PAIN = ['การลดต้นทุน','การเพิ่มผลผลิต','การเพิ่มรายได้','การบริหารจัดการ','การตลาด'];
 // URL เว็บแอป Apps Script (ลงท้าย /exec) ดูวิธีติดตั้งใน apps-script/Code.gs ถ้าเว้นว่างจะไม่แสดงปุ่มแก้ไข ห้ามใส่รหัสผ่านในไฟล์นี้
-const API_URL = '';
+const API_URL = 'https://script.google.com/macros/s/AKfycbwPJQVfMHyVH9kW7UNwtHLeBQu-yUb512vbzPBCFu-t60YS_XW2sqAejOJNxSweZskH/exec';
 // ข้อมูลตั้งต้น แสดงทันทีก่อนโหลดข้อมูลล่าสุดจากชีต
 let GROUPS = [
  {name:'กลุ่มผู้เลี้ยงโคเนื้อดอนพะธาย', type:'กลุ่มเกษตรกร', head:'นายธนูศร ปัญญาสาร', members:42, net:113000,
@@ -283,6 +283,8 @@ async function call(body) {
     r = await res.json();
   } catch (e) { throw new Error('เชื่อมต่อไม่ได้ กรุณาลองใหม่'); }
   if (!r.ok) throw Object.assign(new Error(r.error || 'เกิดข้อผิดพลาด'), { auth: r.auth });
+  // ชีตที่คอลัมน์ไม่ตรง (เช่น นำเข้าจากไฟล์ Excel) จะอ่านแถวหัวตารางเป็นกลุ่มที่ไม่มีลำดับ จึงไม่นำมาใช้
+  if (r.groups && r.groups.some(g => !(g.id > 0))) throw new Error('แท็บ "กลุ่ม" ใน Google Sheet มีคอลัมน์ไม่ตรงกับระบบ ให้เปลี่ยนชื่อแท็บนั้นเป็นชื่ออื่น แล้วเข้าสู่ระบบใหม่');
   if (r.groups && r.groups.length) GROUPS = r.groups;
 }
 const field = (label, name, value = '', attr = '') => `<label>${label}<input name="${name}" value="${esc(value)}" ${attr}></label>`;
