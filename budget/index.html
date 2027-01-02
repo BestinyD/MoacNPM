@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>สรุปงบประมาณโครงการ ปี 2570 - สำนักงานเกษตรและสหกรณ์จังหวัดนครพนม</title>
+<link rel="icon" type="image/png" sizes="48x48" href="../icon-reuafai-48.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="../icon-reuafai.svg">
+<link rel="apple-touch-icon" href="../icon-reuafai-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Sarabun',system-ui,sans-serif;color:#1b3f73;min-height:100vh;line-height:1.5;
+    display:flex;flex-direction:column;align-items:center;padding:32px 20px 20px;background:#F6F3EC;
+  }
+  body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:linear-gradient(180deg,rgba(255,255,255,.45) 0%,rgba(255,255,255,.08) 40%,rgba(255,255,255,.18) 100%),
+    url(../bg-nakhonphanom.webp) center 70%/cover no-repeat}
+  header{text-align:center;margin-bottom:24px}
+  h1{font-weight:600;font-size:clamp(1.5rem,4vw,2.1rem);color:#1b4a8a;line-height:1.3;text-wrap:balance}
+  header p{font-weight:500;color:#7a4f10;margin-top:4px}
+  main{width:100%;max-width:760px;margin-bottom:32px}
+  .panel{background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(255,249,235,.94));
+    border:1px solid rgba(201,154,60,.4);border-radius:18px;box-shadow:0 8px 22px rgba(27,63,115,.12);padding:22px}
+  .actions{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-bottom:16px}
+  .btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:12px;text-decoration:none;
+    font-weight:500;color:#1b4a8a;background:rgba(255,255,255,.94);border:1px solid rgba(201,154,60,.6)}
+  .btn.main{background:#1b4a8a;border-color:#1b4a8a;color:#fff}
+  .btn:hover{border-color:#7a4f10}
+  .btn:focus-visible{outline:3px solid #c99a3c;outline-offset:2px}
+  dl{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  dt{font-size:.9rem;color:#7a4f10}
+  dd{font-weight:600;color:#1b4a8a;font-variant-numeric:tabular-nums}
+  .total dd{font-size:clamp(1.25rem,3.6vw,1.7rem);line-height:1.3}
+  .meter{height:10px;border-radius:5px;background:#d9e2ef;overflow:hidden;margin-top:16px}
+  .meter i{display:block;height:100%;background:#1b4a8a;border-radius:0 4px 4px 0}
+  .pct{font-size:.9rem;margin-top:6px}
+  h2{font-weight:600;font-size:1.2rem;color:#1b4a8a;margin:28px 0 12px;width:fit-content;
+    padding:2px 14px;border-radius:12px;background:rgba(255,255,255,.82)}
+  ul{list-style:none;display:grid;gap:14px}
+  h3{font-weight:500;font-size:1.08rem;margin-bottom:14px}
+  .status{font-size:.88rem;margin-top:16px;padding:6px 14px;border-radius:12px;background:rgba(255,255,255,.82)}
+  footer{margin-top:auto;font-size:.85rem;text-align:center;padding:6px 16px;border-radius:14px;background:rgba(255,255,255,.82)}
+  @media (max-width:520px){
+    dl{grid-template-columns:1fr;gap:6px}
+    dl div{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+  }
+</style>
+</head>
+<body>
+  <header>
+    <h1>สรุปงบประมาณโครงการ ปีงบประมาณ พ.ศ. 2570</h1>
+    <p>กลุ่มยุทธศาสตร์พัฒนาการเกษตร สำนักงานเกษตรและสหกรณ์จังหวัดนครพนม</p>
+  </header>
+  <main>
+    <nav class="actions">
+      <a class="btn" href="../">กลับหน้าหลัก</a>
+      <a class="btn main" href="https://docs.google.com/spreadsheets/d/1BxVD6BZML1rlPCrBBtC3_1F-SasUGcmYuWSaMeAsXPY/edit?gid=0" target="_blank" rel="noopener">เพิ่ม/แก้ไขข้อมูลใน Google Sheets</a>
+    </nav>
+    <section class="panel total" id="total" aria-label="ภาพรวมทั้งหมด"></section>
+    <h2 id="count">รายโครงการ</h2>
+    <ul id="list"></ul>
+    <p class="status" id="status" role="status">กำลังโหลดข้อมูลล่าสุดจาก Google Sheets…</p>
+  </main>
+  <footer>© 2026 กลุ่มยุทธศาสตร์พัฒนาการเกษตร สำนักงานเกษตรและสหกรณ์จังหวัดนครพนม</footer>
+
+<script>
+const SHEET_ID = '1BxVD6BZML1rlPCrBBtC3_1F-SasUGcmYuWSaMeAsXPY';
+// ข้อมูลสำรอง ใช้เมื่อเชื่อมต่อ Google Sheets ไม่ได้: [ชื่อโครงการ, จัดสรร, เบิกจ่าย, คงเหลือ]
+const BACKUP_DATE = '28 ธันวาคม 2569';
+const BACKUP = [
+  ['โครงการร้านอาหารวัตถุดิบปลอดภัยเลือกใช้สินค้า Q (Q Restaurant) ประจำปีงบประมาณ พ.ศ. 2570', 23400, 0, 23400],
+  ['โครงการส่งเสริมการบริโภคและการใช้วัตถุดิบสินค้า Q ประจำปีงบประมาณ พ.ศ. 2570', 5000, 0, 5000],
+  ['โครงการส่งเสริมเครือข่ายการผลิตและการตลาดสินค้าเกษตรและบริการมูลค่าสูงของกลุ่มจังหวัดภาคตะวันออกเฉียงเหนือ ภายใต้โครงการสินค้าเกษตรและบริการมูลค่าสูง “๑ ท้องถิ่น ๑ สินค้าเกษตรมูลค่าสูง” ประจำปีงบประมาณ 2570', 300000, 0, 300000],
+  ['โครงการสินค้าเกษตรและบริการมูลค่าสูง “๑ ท้องถิ่น ๑ สินค้าเกษตรมูลค่าสูง” ประจำปีงบประมาณ 2570', 100000, 12040, 87960],
+];
+
+const $ = id => document.getElementById(id);
+const baht = n => n.toLocaleString('th-TH-u-nu-latn', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const el = (tag, text, cls) => {
+  const e = document.createElement(tag);
+  if (text != null) e.textContent = text;
+  if (cls) e.className = cls;
+  return e;
+};
+
+function figures(budget, spent, left) {
+  const dl = el('dl');
+  for (const [k, v] of [['งบประมาณที่ได้รับจัดสรร', budget], ['เบิกจ่ายแล้ว', spent], ['คงเหลือ', left]]) {
+    const d = el('div');
+    d.append(el('dt', k + ' (บาท)'), el('dd', baht(v)));
+    dl.append(d);
+  }
+  const pct = budget > 0 ? spent / budget * 100 : 0;
+  const meter = el('div', null, 'meter');
+  meter.setAttribute('aria-hidden', 'true');
+  const bar = el('i');
+  bar.style.width = Math.min(100, Math.max(0, pct)) + '%';
+  meter.append(bar);
+  return [dl, meter, el('p', 'เบิกจ่ายแล้วร้อยละ ' + baht(pct), 'pct')];
+}
+
+function render(rows) {
+  const sum = i => rows.reduce((a, r) => a + r[i], 0);
+  $('total').replaceChildren(...figures(sum(1), sum(2), sum(3)));
+  $('count').textContent = `รายโครงการ (${rows.length} โครงการ)`;
+  $('list').replaceChildren(...rows.map(r => {
+    const li = el('li', null, 'panel');
+    li.append(el('h3', r[0]), ...figures(r[1], r[2], r[3]));
+    return li;
+  }));
+}
+
+const num = v => typeof v === 'number' ? v : v == null ? null : (parseFloat(String(v).replace(/,/g, '')) || 0);
+
+function parse(text) {
+  const data = JSON.parse(text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1));
+  if (data.status !== 'ok') throw new Error('sheet error');
+  return data.table.rows.map(({c}) => {
+    const v = i => c[i] ? c[i].v : null;
+    const budget = num(v(1)) || 0, spent = num(v(2)) || 0, left = num(v(3));
+    return [String(v(0) ?? '').trim(), budget, spent, left ?? budget - spent];
+  }).filter(r => r[0] && r[0] !== 'ชื่อโครงการ' && !/^(รวม|ยอดรวม|ผลรวม)/.test(r[0]));
+}
+
+async function load() {
+  try {
+    const res = await fetch(`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&gid=0&headers=0`,
+      {cache: 'no-store', signal: AbortSignal.timeout(15000)});
+    if (!res.ok) throw new Error(res.status);
+    const rows = parse(await res.text());
+    if (!rows.length) throw new Error('empty');
+    render(rows);
+    $('status').textContent = 'ข้อมูลจาก Google Sheets ณ ' +
+      new Date().toLocaleString('th-TH', {dateStyle: 'long', timeStyle: 'short'}) + ' น.';
+  } catch (e) {
+    $('status').textContent = `เชื่อมต่อ Google Sheets ไม่ได้ จึงแสดงข้อมูลสำรอง ณ วันที่ ${BACKUP_DATE}`;
+  }
+}
+
+render(BACKUP);
+load();
+</script>
+</body>
+</html>
